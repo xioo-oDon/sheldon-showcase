@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Marcus Tan (REN 54321) — Senior Real Estate Negotiator | KL &amp; Selangor</title>
+  <meta
+    name="description"
+    content="Marcus Tan (REN 54321), Senior Real Estate Negotiator specializing in Mont Kiara, Bangsar South, and Desa ParkCity. Curated Kuala Lumpur &amp; Selangor properties for sale and rent."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='26' font-weight='700' letter-spacing='1'%3EMT%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (几何无衬线标题) & Inter (数字与正文高可读性) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide 极简线性图标 CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    /* =========================================================================
+       1. 设计系统变量（严格纯白极简建筑杂志规范：无渐变、无光晕、无厚重投影）
+       ========================================================================= */
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-subtle: #F8F9FA;
+      --text-primary: #111111;
+      --text-secondary: #6B7280;
+      --border-hairline: #E5E7EB;
+      --border-strong: #111111;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --container-max: 960px;
+      --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* =========================================================================
+       2. 基础重置与排版（Mobile-First 手机端优先）
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-main);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      /* 手机端底部预留空间，避免悬浮栏遮挡页脚 */
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 统一 Lucide 图标线条质感 */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.75;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.75;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       3. 顶部管理员状态条（仅在 Agent Login 登录后显示）
+       ========================================================================= */
+    .admin-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border-bottom: 1px solid var(--text-primary);
+    }
+
+    .admin-bar[hidden] {
+      display: none;
+    }
+
+    .admin-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .admin-bar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .admin-mode-tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      color: var(--bg-main);
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-admin-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--bg-main);
+      border-radius: var(--radius-sm);
+      transition: opacity var(--transition-fast);
+    }
+
+    .btn-admin-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-admin-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background-color: transparent;
+      color: var(--bg-main);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .btn-admin-ghost:hover {
+      border-color: var(--bg-main);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* =========================================================================
+       4. 极简顶部导航眉栏（杂志刊头）
+       ========================================================================= */
+    .masthead {
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-main);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+    }
+
+    .masthead-brand {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .masthead-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================================
+       5. 首屏个人名片区（Hero Section）
+       ========================================================================= */
+    .hero {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: 52px;
+        padding-bottom: 44px;
+      }
+    }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+      }
+    }
+
+    .hero-profile {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    @media (min-width: 560px) {
+      .hero-profile {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .hero-avatar-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero-avatar-wrap {
+        width: 108px;
+        height: 108px;
+      }
+    }
+
+    .hero-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ren-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-name {
+        font-size: 36px;
+      }
+    }
+
+    .hero-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .hero-areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .area-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .hero-actions {
+        display: flex;
+        flex-shrink: 0;
+        width: auto;
+        gap: 10px;
+      }
+    }
+
+    /* 统一极简主/次按钮系统 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #2A2A2A;
+      border-color: #2A2A2A;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-subtle {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    /* =========================================================================
+       6. 极简战绩数据条（3 列极细边框排版）
+       ========================================================================= */
+    .stats-section {
+      padding-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-section {
+        padding-bottom: 56px;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-main);
+    }
+
+    .stat-item {
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-item:first-child {
+      padding-left: 0;
+    }
+
+    .stat-item + .stat-item {
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stat-item {
+        padding: 24px 20px;
+      }
+      .stat-item:first-child {
+        padding-left: 0;
+      }
+      .stat-item + .stat-item {
+        padding-left: 28px;
+      }
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .stat-value {
+        font-size: 26px;
+      }
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    @media (min-width: 640px) {
+      .stat-label {
+        font-size: 13px;
+      }
+    }
+
+    /* =========================================================================
+       7. 区块标题规范
+       ========================================================================= */
+    .section {
+      padding-bottom: 52px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-bottom: 68px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 26px;
+      }
+    }
+
+    /* =========================================================================
+       8. 房源筛选标签与房源卡片网格（Featured Listings）
+       ========================================================================= */
+    .filter-tabs {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      padding: 3px;
+      align-self: flex-start;
+    }
+
+    .filter-tab {
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .listings-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .listing-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .listing-card:hover {
+      border-color: #CBD5E1;
+    }
+
+    .listing-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .listing-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), filter var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .listing-card:hover .listing-image {
+      transform: scale(1.02);
+    }
+
+    /* Rented / Sold 状态视觉：灰阶 80% + 透明度 0.7 */
+    .listing-card.is-closed .listing-image {
+      filter: grayscale(80%);
+      opacity: 0.7;
+    }
+
+    .listing-card.is-closed:hover .listing-image {
+      transform: none;
+    }
+
+    /* 左上角高对比度黑白状态角标（RENTED / SOLD） */
+    .status-corner-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border: 1px solid var(--bg-main);
+      border-radius: 4px;
+    }
+
+    .listing-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .listing-body {
+        padding: 20px 22px 22px;
+      }
+    }
+
+    .listing-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .listing-type-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+    }
+
+    .listing-status-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .listing-card.is-closed .listing-status-text {
+      color: var(--text-secondary);
+    }
+
+    .listing-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .listing-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .listing-card.is-closed .listing-price {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .listing-specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .listing-cta {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .listing-cta .btn {
+      width: 100%;
+      height: 42px;
+      font-size: 13.5px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 48px 24px;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* =========================================================================
+       9. 卡片内嵌站内管理控件（Admin Mode 登录后显示）
+       ========================================================================= */
+    .card-admin-panel {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-hairline);
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .card-admin-panel {
+        padding: 14px 22px 18px;
+      }
+    }
+
+    .admin-panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .admin-price-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .admin-input:focus {
+      border-color: var(--text-primary);
+    }
+
+    .btn-save-inline {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border: 1px solid var(--text-primary);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .btn-save-inline:hover {
+      opacity: 0.85;
+    }
+
+    .admin-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-switch-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex: 1;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-main);
+    }
+
+    .status-switch-btn {
+      height: 34px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-right: 1px solid var(--border-hairline);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .status-switch-btn:last-child {
+      border-right: none;
+    }
+
+    .status-switch-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .status-switch-btn.is-active {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      font-weight: 600;
+    }
+
+    .btn-delete-inline {
+      height: 34px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .btn-delete-inline:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-delete-inline.is-confirming {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-main);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       10. 纯前端房贷月供计算器（Mortgage Calculator）
+       ========================================================================= */
+    .calculator-panel {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      padding: 22px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .calculator-panel {
+        padding: 32px;
+        grid-template-columns: 1.3fr 0.9fr;
+        align-items: stretch;
+        gap: 32px;
+      }
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 480px) {
+      .calc-inputs {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--text-primary);
+    }
+
+    .input-affix {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .input-affix-left {
+      margin-right: 8px;
+    }
+
+    .input-affix-right {
+      margin-left: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .calc-result {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .calc-result-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .calc-monthly-figure {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-monthly-figure {
+        font-size: 36px;
+      }
+    }
+
+    .calc-monthly-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .calc-breakdown {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .calc-breakdown-row strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       11. 屋主放盘入口（Owners Welcome to List）
+       ========================================================================= */
+    .owner-cta-box {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-main);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .owner-cta-box {
+        padding: 36px 40px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+    }
+
+    .owner-cta-copy {
+      max-width: 540px;
+    }
+
+    .owner-cta-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .owner-cta-title {
+        font-size: 23px;
+      }
+    }
+
+    .owner-cta-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .owner-cta-action {
+      flex-shrink: 0;
+    }
+
+    .owner-cta-action .btn {
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .owner-cta-action .btn {
+        width: auto;
+        padding-left: 26px;
+        padding-right: 26px;
+      }
+    }
+
+    /* =========================================================================
+       12. 极简页脚与低调 Agent Login 入口
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 24px;
+      padding-bottom: 32px;
+      background-color: var(--bg-main);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .agent-login-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      transition: color var(--transition-fast);
+      align-self: flex-start;
+    }
+
+    .agent-login-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       13. 手机端底部固定悬浮栏（仅移动端显示）
+       ========================================================================= */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background-color: var(--bg-main);
+      border-top: 1px solid var(--border-hairline);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-sticky-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .mobile-sticky-bar .btn {
+      height: 44px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       14. 极简弹窗系统（Agent Login & Add New Listing）
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(17, 17, 17, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-input,
+    .modal-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      font-size: 14px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .modal-input:focus,
+    .modal-select:focus {
+      border-color: var(--text-primary);
+    }
+
+    .modal-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .modal-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .modal-error {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #111111;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .modal-error[hidden] {
+      display: none;
+    }
+
+    .preset-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .preset-thumb-btn {
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .preset-thumb-btn.is-selected {
+      border: 2px solid var(--text-primary);
+    }
+
+    .preset-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    /* =========================================================================
+       15. 轻量级 Toast 反馈提示
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(12px);
+      z-index: 70;
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 28px;
+      }
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       顶部站内管理条（登录后自动展开）
+       ========================================================================= -->
+  <div id="adminBar" class="admin-bar" hidden>
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-status">
+        <i data-lucide="shield-check" class="icon"></i>
+        <span>Admin Mode Active</span>
+        <span id="adminModeTag" class="admin-mode-tag">Demo</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button id="openAddModalBtn" type="button" class="btn-admin-primary">
+          <i data-lucide="plus" class="icon-sm"></i>
+          <span>Add New Listing</span>
+        </button>
+        <button id="resetDemoBtn" type="button" class="btn-admin-ghost">
+          <i data-lucide="rotate-ccw" class="icon-sm"></i>
+          <span>Reset Demo Data</span>
+        </button>
+        <button id="logoutBtn" type="button" class="btn-admin-ghost">
+          <i data-lucide="log-out" class="icon-sm"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       极简刊头
+       ========================================================================= -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <span class="masthead-brand">Marcus Tan</span>
+      <span class="masthead-meta">REN 54321 · KL &amp; Selangor</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         一、首屏个人名片区（Hero Section）
+         ======================================================================= -->
+    <section class="hero" aria-label="Agent Profile">
+      <div class="container hero-card">
+        <div class="hero-profile">
+          <div class="hero-avatar-wrap">
+            <img
+              id="agentAvatar"
+              class="hero-avatar"
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&h=400&crop=faces&q=85"
+              alt="Marcus Tan — Senior Real Estate Negotiator"
+              loading="eager"
+            />
+          </div>
+          <div class="hero-identity">
+            <span class="ren-badge">
+              <i data-lucide="shield-check" class="icon-sm"></i>
+              <span>REN 54321 · KL &amp; Selangor</span>
+            </span>
+            <h1 class="hero-name">Marcus Tan</h1>
+            <p class="hero-title">Senior Real Estate Negotiator</p>
+            <div class="hero-areas" aria-label="Specialized Areas">
+              <span class="area-tag">Mont Kiara</span>
+              <span class="area-tag">Bangsar South</span>
+              <span class="area-tag">Desa ParkCity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a
+            id="heroWhatsappBtn"
+            class="btn btn-primary"
+            href="https://wa.me/601161021138?text=Hi%20Marcus%2C%20I%20found%20your%20profile%20and%20would%20like%20to%20enquire%20about%20properties%20in%20KL%20%26%20Selangor."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-lucide="message-circle" class="icon"></i>
+            <span>WhatsApp Me</span>
+          </a>
+          <button id="saveContactBtn" type="button" class="btn btn-outline">
+            <i data-lucide="user-plus" class="icon"></i>
+            <span>Save Contact</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         二、极简战绩数据条（Track Record）
+         ======================================================================= -->
+    <section class="stats-section" aria-label="Track Record">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value tabular">RM 85M+</span>
+            <span class="stat-label">Total Transacted</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value tabular">120+</span>
+            <span class="stat-label">Units Closed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value tabular">6+ Years</span>
+            <span class="stat-label">Market Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         三、精选房源展示区（Featured Listings）
+         ======================================================================= -->
+    <section class="section" id="listings" aria-labelledby="listingsHeading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="section-eyebrow">Curated Portfolio</p>
+            <h2 id="listingsHeading" class="section-title">Featured Listings</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter listings by transaction type">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="All">
+              All
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="For Sale">
+              For Sale
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="For Rent">
+              For Rent
+            </button>
+          </div>
+        </div>
+
+        <div id="listingsGrid" class="listings-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         四、纯前端房贷月供计算器（Mortgage Calculator）
+         ======================================================================= -->
+    <section class="section" id="calculator" aria-labelledby="calculatorHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Financing Estimate</p>
+            <h2 id="calculatorHeading" class="section-title">Mortgage Calculator</h2>
+          </div>
+        </div>
+
+        <div class="calculator-panel">
+          <div class="calc-inputs">
+            <label class="field" for="calcPrice">
+              <span class="field-label">Property Price (RM)</span>
+              <span class="input-wrap">
+                <span class="input-affix input-affix-left">RM</span>
+                <input
+                  id="calcPrice"
+                  class="field-input tabular"
+                  type="number"
+                  min="50000"
+                  step="10000"
+                  value="1850000"
+                  inputmode="numeric"
+                />
+              </span>
+            </label>
+
+            <label class="field" for="calcDownpayment">
+              <span class="field-label">Downpayment (%)</span>
+              <span class="input-wrap">
+                <input
+                  id="calcDownpayment"
+                  class="field-input tabular"
+                  type="number"
+                  min="0"
+                  max="95"
+                  step="1"
+                  value="10"
+                  inputmode="decimal"
+                />
+                <span class="input-affix input-affix-right">%</span>
+              </span>
+            </label>
+
+            <label class="field" for="calcRate">
+              <span class="field-label">Interest Rate (% p.a.)</span>
+              <span class="input-wrap">
+                <input
+                  id="calcRate"
+                  class="field-input tabular"
+                  type="number"
+                  min="0"
+                  max="15"
+                  step="0.05"
+                  value="4.2"
+                  inputmode="decimal"
+                />
+                <span class="input-affix input-affix-right">%</span>
+              </span>
+            </label>
+
+            <label class="field" for="calcTenure">
+              <span class="field-label">Loan Tenure (Years)</span>
+              <span class="input-wrap">
+                <input
+                  id="calcTenure"
+                  class="field-input tabular"
+                  type="number"
+                  min="1"
+                  max="35"
+                  step="1"
+                  value="35"
+                  inputmode="numeric"
+                />
+                <span class="input-affix input-affix-right">Yrs</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <p class="calc-result-eyebrow">Estimated Monthly Installment</p>
+              <p id="calcMonthlyOutput" class="calc-monthly-figure tabular">RM 7,573</p>
+              <p class="calc-monthly-unit">RM / month (indicative)</p>
+            </div>
+            <div class="calc-breakdown">
+              <div class="calc-breakdown-row">
+                <span>Loan Amount (<span id="calcLtvLabel" class="tabular">90%</span>)</span>
+                <strong id="calcLoanAmount" class="tabular">RM 1,665,000</strong>
+              </div>
+              <div class="calc-breakdown-row">
+                <span>Downpayment</span>
+                <strong id="calcDownAmount" class="tabular">RM 185,000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         五、屋主放盘入口（Owners Welcome to List）
+         ======================================================================= -->
+    <section class="section" id="owners" aria-labelledby="ownersHeading">
+      <div class="container">
+        <div class="owner-cta-box">
+          <div class="owner-cta-copy">
+            <p class="section-eyebrow">Owners Welcome to List</p>
+            <h2 id="ownersHeading" class="owner-cta-title">Thinking of Selling or Renting Your Property?</h2>
+            <p class="owner-cta-desc">
+              Receive a complimentary market valuation, architectural photography, and qualified buyer or tenant matching across Mont Kiara, Bangsar South, and Desa ParkCity.
+            </p>
+          </div>
+          <div class="owner-cta-action">
+            <a
+              id="listWithMeBtn"
+              class="btn btn-primary"
+              href="https://wa.me/601161021138?text=Hi%20Marcus%2C%20I%27m%20a%20property%20owner%20looking%20to%20sell%20or%20rent%20out%20my%20unit.%20Could%20we%20arrange%20a%20free%20valuation%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>List With Me</span>
+              <i data-lucide="arrow-up-right" class="icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       六、极简页脚（含低调 Agent Login 入口）
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Marcus Tan · REN 54321 · KL &amp; Selangor</p>
+      <button id="agentLoginTrigger" type="button" class="agent-login-link">
+        <i data-lucide="lock" class="icon-sm"></i>
+        <span id="agentLoginLabel">Agent Login</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       七、手机端底部固定悬浮栏（仅移动端可见）
+       ========================================================================= -->
+  <nav class="mobile-sticky-bar" aria-label="Quick Contact Actions">
+    <div class="mobile-sticky-grid">
+      <a
+        class="btn btn-primary"
+        href="https://wa.me/601161021138?text=Hi%20Marcus%2C%20I%20would%20like%20to%20enquire%20about%20a%20property."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i data-lucide="message-circle" class="icon"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a class="btn btn-outline" href="tel:+601161021138">
+        <i data-lucide="phone" class="icon"></i>
+        <span>Call</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       弹窗 1：Agent Login（Demo PIN 模式 / Firebase 邮箱密码模式自动切换）
+       ========================================================================= -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="loginModalTitle" class="modal-title">Agent Login</h3>
+          <p id="loginModalSubtitle" class="modal-subtitle">
+            Manage listing prices and availability directly on this page.
+          </p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Close login modal">
+          <i data-lucide="x" class="icon"></i>
+        </button>
+      </div>
+
+      <form id="loginForm" class="modal-form" novalidate>
+        <div id="loginError" class="modal-error" hidden></div>
+
+        <!-- Demo 模式表单（默认） -->
+        <div id="demoLoginFields" class="modal-form">
+          <label class="field" for="demoPinInput">
+            <span class="field-label">Access PIN</span>
+            <input
+              id="demoPinInput"
+              class="modal-input tabular"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="Enter 4-digit PIN"
+              autocomplete="one-time-code"
+            />
+          </label>
+          <p class="modal-hint">Demo PIN: <strong>1234</strong> — Changes are saved locally in your browser.</p>
+        </div>
+
+        <!-- Firebase 真实云端模式表单（填入 firebaseConfig.apiKey 后自动启用） -->
+        <div id="firebaseLoginFields" class="modal-form" hidden>
+          <label class="field" for="fbEmailInput">
+            <span class="field-label">Agent Email</span>
+            <input
+              id="fbEmailInput"
+              class="modal-input"
+              type="email"
+              placeholder="marcus@agency.my"
+              autocomplete="email"
+            />
+          </label>
+          <label class="field" for="fbPasswordInput">
+            <span class="field-label">Password</span>
+            <input
+              id="fbPasswordInput"
+              class="modal-input"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+            />
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-subtle" data-close-modal="loginModal">Cancel</button>
+          <button id="loginSubmitBtn" type="submit" class="btn btn-primary">Unlock Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       弹窗 2：Add New Listing（新增房源）
+       ========================================================================= -->
+  <div id="addListingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="addModalTitle" class="modal-title">Add New Listing</h3>
+          <p class="modal-subtitle">Publish a new property card immediately.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="addListingModal" aria-label="Close add listing modal">
+          <i data-lucide="x" class="icon"></i>
+        </button>
+      </div>
+
+      <form id="addListingForm" class="modal-form">
+        <div id="addListingError" class="modal-error" hidden></div>
+
+        <label class="field" for="newTitle">
+          <span class="field-label">Property Name &amp; Area</span>
+          <input id="newTitle" class="modal-input" type="text" placeholder="e.g. Pavilion Hilltop, Mont Kiara" required />
+        </label>
+
+        <div class="modal-row-2">
+          <label class="field" for="newType">
+            <span class="field-label">Category</span>
+            <select id="newType" class="modal-select">
+              <option value="For Sale">For Sale</option>
+              <option value="For Rent">For Rent</option>
+            </select>
+          </label>
+
+          <label class="field" for="newStatus">
+            <span class="field-label">Status</span>
+            <select id="newStatus" class="modal-select">
+              <option value="Available">Available</option>
+              <option value="Rented">Rented</option>
+              <option value="Sold">Sold</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" for="newPrice">
+          <span class="field-label">Display Price</span>
+          <input id="newPrice" class="modal-input tabular" type="text" placeholder="e.g. RM 1,680,000 or RM 4,200 / mo" required />
+        </label>
+
+        <div class="modal-row-3">
+          <label class="field" for="newBeds">
+            <span class="field-label">Beds</span>
+            <input id="newBeds" class="modal-input tabular" type="number" min="0" max="20" value="3" required />
+          </label>
+          <label class="field" for="newBaths">
+            <span class="field-label">Baths</span>
+            <input id="newBaths" class="modal-input tabular" type="number" min="1" max="20" value="2" required />
+          </label>
+          <label class="field" for="newSqft">
+            <span class="field-label">Built-up (sqft)</span>
+            <input id="newSqft" class="modal-input tabular" type="text" value="1,480" required />
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="newImage">Photo URL (or tap a sample photo)</label>
+          <input
+            id="newImage"
+            class="modal-input"
+            type="url"
+            value="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+            required
+          />
+          <div id="presetThumbs" class="preset-thumbs" aria-label="Sample architectural photos"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-subtle" data-close-modal="addListingModal">Cancel</button>
+          <button id="addListingSubmitBtn" type="submit" class="btn btn-primary">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       应用逻辑：Firebase v10 云端模式 + 智能本地 Demo 模式（双击 file:// 直接可跑）
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       【交付配置区 1】Firebase v10 云端配置
+       - 留空 apiKey（默认）：自动进入「智能 Demo 演示模式」（PIN: 1234，localStorage 持久化）
+       - 填入真实 Firebase 配置：自动切换为「云端正式模式」（Firebase Auth 邮箱密码登录 + Firestore 实时同步）
+       - 建议在 Firebase Console 配置 Firestore 规则：
+           match /listings/{docId} {
+             allow read: if true;
+             allow write: if request.auth != null;
+           }
+       ========================================================================= */
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    /* =========================================================================
+       【交付配置区 2】中介个人资料（接单交付时只需修改这里即可换人）
+       ========================================================================= */
+    const AGENT_PROFILE = {
+      name: "Marcus Tan",
+      firstName: "Marcus",
+      lastName: "Tan",
+      title: "Senior Real Estate Negotiator",
+      renNumber: "REN 54321",
+      region: "KL & Selangor",
+      whatsappNumber: "601161021138",
+      phoneIntl: "+601161021138",
+      email: "marcus.tan@klproperty.my",
+      areas: ["Mont Kiara", "Bangsar South", "Desa ParkCity"],
+      demoPin: "1234"
+    };
+
+    /* =========================================================================
+       内置 4 套真实感马来西亚精选房源（Demo 模式默认数据）
+       ========================================================================= */
+    const DEFAULT_LISTINGS = [
+      {
+        id: "listing-r22-mk",
+        title: "Residensi 22, Mont Kiara",
+        type: "For Sale",
+        price: "RM 1,850,000",
+        beds: 4,
+        baths: 4,
+        sqft: "2,163",
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+        order: 1
+      },
+      {
+        id: "listing-horizon-klcc",
+        title: "The Horizon Residences, KLCC",
+        type: "For Rent",
+        price: "RM 4,800 / mo",
+        beds: 2,
+        baths: 2,
+        sqft: "1,150",
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+        order: 2
+      },
+      {
+        id: "listing-park-regent-dpc",
+        title: "Park Regent, Desa ParkCity",
+        type: "For Sale",
+        price: "RM 2,450,000",
+        beds: 3,
+        baths: 3,
+        sqft: "1,880",
+        status: "Sold",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+        order: 3
+      },
+      {
+        id: "listing-southview-bs",
+        title: "SouthView Serviced Apartments, Bangsar South",
+        type: "For Rent",
+        price: "RM 2,600 / mo",
+        beds: 2,
+        baths: 2,
+        sqft: "823",
+        status: "Rented",
+        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85",
+        order: 4
+      }
+    ];
+
+    /* 新增房源弹窗用的预设建筑图，方便手机演示时一键选图 */
+    const PRESET_PHOTOS = [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
+    ];
+
+    const STORAGE_KEY_LISTINGS = "marcus_ren_demo_listings_v1";
+    const STORAGE_KEY_DEMO_AUTH = "marcus_ren_demo_admin_session_v1";
+    const IS_LIVE_MODE = Boolean(firebaseConfig.apiKey && firebaseConfig.apiKey.trim());
+
+    /* =========================================================================
+       全局运行状态
+       ========================================================================= */
+    const state = {
+      mode: IS_LIVE_MODE ? "live" : "demo",
+      isAdmin: false,
+      filter: "All",
+      listings: [],
+      pendingDeleteId: null,
+      fb: null // Firebase v10 SDK 运行时句柄（仅在 Live Mode 按需动态加载）
+    };
+
+    /* 常用 DOM 引用 */
+    const els = {
+      adminBar: document.getElementById("adminBar"),
+      adminModeTag: document.getElementById("adminModeTag"),
+      openAddModalBtn: document.getElementById("openAddModalBtn"),
+      resetDemoBtn: document.getElementById("resetDemoBtn"),
+      logoutBtn: document.getElementById("logoutBtn"),
+      agentAvatar: document.getElementById("agentAvatar"),
+      saveContactBtn: document.getElementById("saveContactBtn"),
+      listingsGrid: document.getElementById("listingsGrid"),
+      filterTabs: Array.from(document.querySelectorAll(".filter-tab")),
+      calcPrice: document.getElementById("calcPrice"),
+      calcDownpayment: document.getElementById("calcDownpayment"),
+      calcRate: document.getElementById("calcRate"),
+      calcTenure: document.getElementById("calcTenure"),
+      calcMonthlyOutput: document.getElementById("calcMonthlyOutput"),
+      calcLtvLabel: document.getElementById("calcLtvLabel"),
+      calcLoanAmount: document.getElementById("calcLoanAmount"),
+      calcDownAmount: document.getElementById("calcDownAmount"),
+      agentLoginTrigger: document.getElementById("agentLoginTrigger"),
+      agentLoginLabel: document.getElementById("agentLoginLabel"),
+      loginModal: document.getElementById("loginModal"),
+      loginForm: document.getElementById("loginForm"),
+      loginError: document.getElementById("loginError"),
+      demoLoginFields: document.getElementById("demoLoginFields"),
+      firebaseLoginFields: document.getElementById("firebaseLoginFields"),
+      demoPinInput: document.getElementById("demoPinInput"),
+      fbEmailInput: document.getElementById("fbEmailInput"),
+      fbPasswordInput: document.getElementById("fbPasswordInput"),
+      loginSubmitBtn: document.getElementById("loginSubmitBtn"),
+      addListingModal: document.getElementById("addListingModal"),
+      addListingForm: document.getElementById("addListingForm"),
+      addListingError: document.getElementById("addListingError"),
+      newTitle: document.getElementById("newTitle"),
+      newType: document.getElementById("newType"),
+      newStatus: document.getElementById("newStatus"),
+      newPrice: document.getElementById("newPrice"),
+      newBeds: document.getElementById("newBeds"),
+      newBaths: document.getElementById("newBaths"),
+      newSqft: document.getElementById("newSqft"),
+      newImage: document.getElementById("newImage"),
+      presetThumbs: document.getElementById("presetThumbs"),
+      toast: document.getElementById("toast")
+    };
+
+    /* =========================================================================
+       工具函数：转义、图片离线兜底、WhatsApp 链接生成、Toast
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createFallbackSvg(label) {
+      const safe = escapeHtml(label || "PROPERTY");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" fill="#F8F9FA"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6B7280" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="3">${safe}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("is-visible");
+      }, 2200);
+    }
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${AGENT_PROFILE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function cloneDefaults() {
+      return DEFAULT_LISTINGS.map((item) => ({ ...item }));
+    }
+
+    /* =========================================================================
+       功能 1：前端生成并下载真实 .vcf 通讯录文件（iOS / Android 原生兼容）
+       ========================================================================= */
+    function downloadVCard() {
+      const vcardLines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${AGENT_PROFILE.lastName};${AGENT_PROFILE.firstName};;;`,
+        `FN:${AGENT_PROFILE.name} (${AGENT_PROFILE.renNumber})`,
+        `ORG:${AGENT_PROFILE.region} Real Estate`,
+        `TITLE:${AGENT_PROFILE.title} (${AGENT_PROFILE.renNumber})`,
+        `TEL;TYPE=CELL,VOICE:${AGENT_PROFILE.phoneIntl}`,
+        `EMAIL;TYPE=WORK:${AGENT_PROFILE.email}`,
+        `NOTE:Specialized in ${AGENT_PROFILE.areas.join(", ")}. Direct WhatsApp: https://wa.me/${AGENT_PROFILE.whatsappNumber}`,
+        "END:VCARD"
+      ];
+
+      const blob = new Blob([vcardLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${AGENT_PROFILE.firstName}_${AGENT_PROFILE.lastName}_${AGENT_PROFILE.renNumber.replace(/\s+/g, "")}.vcf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Contact card (.vcf) downloaded");
+    }
+
+    /* =========================================================================
+       功能 2：纯前端房贷月供实时计算（马来西亚标准等额本息公式）
+       ========================================================================= */
+    function formatRM(amount) {
+      if (!Number.isFinite(amount) || amount < 0) return "RM 0";
+      return "RM " + Math.round(amount).toLocaleString("en-MY");
+    }
+
+    function updateMortgageCalculator() {
+      const price = Math.max(0, parseFloat(els.calcPrice.value) || 0);
+      const downPct = Math.min(100, Math.max(0, parseFloat(els.calcDownpayment.value) || 0));
+      const annualRate = Math.max(0, parseFloat(els.calcRate.value) || 0);
+      const years = Math.min(35, Math.max(1, parseFloat(els.calcTenure.value) || 1));
+
+      const downAmount = price * (downPct / 100);
+      const loanAmount = Math.max(0, price - downAmount);
+      const months = years * 12;
+      const monthlyRate = annualRate / 100 / 12;
+
+      let monthly = 0;
+      if (loanAmount > 0 && months > 0) {
+        if (monthlyRate === 0) {
+          monthly = loanAmount / months;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, months);
+          monthly = (loanAmount * monthlyRate * factor) / (factor - 1);
+        }
+      }
+
+      els.calcMonthlyOutput.textContent = formatRM(monthly);
+      els.calcLtvLabel.textContent = `${Math.round(100 - downPct)}%`;
+      els.calcLoanAmount.textContent = formatRM(loanAmount);
+      els.calcDownAmount.textContent = formatRM(downAmount);
+    }
+
+    /* =========================================================================
+       功能 3：数据存储抽象层（Demo localStorage <-> Firebase v10 Firestore）
+       ========================================================================= */
+    function loadDemoListings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LISTINGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (err) {
+        console.warn("localStorage unavailable, using in-memory demo listings:", err);
+      }
+      return cloneDefaults();
+    }
+
+    function saveDemoListings(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_LISTINGS, JSON.stringify(list));
+      } catch (err) {
+        console.warn("Unable to write localStorage:", err);
+      }
+    }
+
+    async function initFirebaseLiveMode() {
+      // 仅在填入真实 firebaseConfig 时按需加载 Firebase v10 CDN，保证本地双击 file:// 零报错
+      const FB_VER = "10.14.1";
+      const [appMod, fsMod, authMod] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`),
+        import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-auth.js`)
+      ]);
+
+      const app = appMod.initializeApp(firebaseConfig);
+      const db = fsMod.getFirestore(app);
+      const auth = authMod.getAuth(app);
+
+      state.fb = { db, auth, fs: fsMod, authMod };
+
+      // 实时监听登录状态
+      authMod.onAuthStateChanged(auth, (user) => {
+        state.isAdmin = Boolean(user);
+        syncAdminChrome();
+        renderListings();
+      });
+
+      // 实时订阅 Firestore `listings` 集合（全球访客秒级同步）
+      const listingsRef = fsMod.collection(db, "listings");
+      const q = fsMod.query(listingsRef, fsMod.orderBy("order", "asc"));
+      fsMod.onSnapshot(
+        q,
+        (snapshot) => {
+          state.listings = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderListings();
+        },
+        (err) => {
+          console.error("Firestore realtime sync error:", err);
+          showToast("Cloud sync error — check Firestore rules");
+        }
+      );
+    }
+
+    async function persistPriceChange(id, newPrice) {
+      const cleaned = newPrice.trim();
+      if (!cleaned) {
+        showToast("Please enter a valid price");
+        return;
+      }
+
+      if (state.mode === "live" && state.fb) {
+        const ref = state.fb.fs.doc(state.fb.db, "listings", id);
+        await state.fb.fs.updateDoc(ref, { price: cleaned });
+      } else {
+        state.listings = state.listings.map((item) =>
+          item.id === id ? { ...item, price: cleaned } : item
+        );
+        saveDemoListings(state.listings);
+        renderListings();
+      }
+      showToast("Price updated");
+    }
+
+    async function persistStatusChange(id, newStatus) {
+      if (state.mode === "live" && state.fb) {
+        const ref = state.fb.fs.doc(state.fb.db, "listings", id);
+        await state.fb.fs.updateDoc(ref, { status: newStatus });
+      } else {
+        state.listings = state.listings.map((item) =>
+          item.id === id ? { ...item, status: newStatus } : item
+        );
+        saveDemoListings(state.listings);
+        renderListings();
+      }
+      showToast(`Status updated: ${newStatus}`);
+    }
+
+    async function persistNewListing(payload) {
+      const newId = `listing-${Date.now()}`;
+      const minOrder = state.listings.reduce((min, item) => Math.min(min, item.order ?? 0), 1);
+      const record = {
+        ...payload,
+        id: newId,
+        order: minOrder - 1
+      };
+
+      if (state.mode === "live" && state.fb) {
+        const { id, ...docData } = record;
+        const ref = state.fb.fs.doc(state.fb.db, "listings", id);
+        await state.fb.fs.setDoc(ref, docData);
+      } else {
+        state.listings = [record, ...state.listings];
+        saveDemoListings(state.listings);
+        renderListings();
+      }
+      showToast("New listing published");
+    }
+
+    async function persistDeleteListing(id) {
+      if (state.mode === "live" && state.fb) {
+        const ref = state.fb.fs.doc(state.fb.db, "listings", id);
+        await state.fb.fs.deleteDoc(ref);
+      } else {
+        state.listings = state.listings.filter((item) => item.id !== id);
+        saveDemoListings(state.listings);
+        renderListings();
+      }
+      state.pendingDeleteId = null;
+      showToast("Listing removed");
+    }
+
+    function resetDemoData() {
+      if (state.mode !== "demo") return;
+      state.listings = cloneDefaults();
+      state.pendingDeleteId = null;
+      saveDemoListings(state.listings);
+      renderListings();
+      showToast("Demo data restored");
+    }
+
+    /* =========================================================================
+       功能 4：渲染房源列表与管理状态栏
+       ========================================================================= */
+    function syncAdminChrome() {
+      els.adminBar.hidden = !state.isAdmin;
+      els.adminModeTag.textContent = state.mode === "live" ? "Live Cloud" : "Demo";
+      els.resetDemoBtn.hidden = state.mode !== "demo";
+      els.agentLoginLabel.textContent = state.isAdmin ? "Admin Active" : "Agent Login";
+    }
+
+    function renderListings() {
+      const filtered = state.listings.filter((item) =>
+        state.filter === "All" ? true : item.type === state.filter
+      );
+
+      if (!filtered.length) {
+        els.listingsGrid.innerHTML = `<div class="empty-state">No properties in this category yet.</div>`;
+        return;
+      }
+
+      const fallbackImg = createFallbackSvg("PROPERTY PHOTO");
+
+      els.listingsGrid.innerHTML = filtered
+        .map((item) => {
+          const isClosed = item.status === "Sold" || item.status === "Rented";
+          const closedLabel = item.status.toUpperCase();
+
+          // 根据状态自动生成 WhatsApp 预设话术
+          const waText = isClosed
+            ? `Hi ${AGENT_PROFILE.firstName}, I saw ${item.title} is ${item.status}. Do you have a similar unit available?`
+            : `Hi ${AGENT_PROFILE.firstName}, I'm interested in ${item.title} listed at ${item.price}.`;
+          const waHref = buildWhatsAppUrl(waText);
+          const ctaLabel = isClosed ? "Ask for Similar Unit" : "Inquire via WhatsApp";
+          const ctaClass = isClosed ? "btn btn-subtle" : "btn btn-primary";
+          const ctaIcon = isClosed ? "arrow-up-right" : "message-circle";
+
+          const adminControlsHtml = state.isAdmin
+            ? `
+              <div class="card-admin-panel" data-admin-card="${escapeHtml(item.id)}">
+                <div class="admin-panel-label">
+                  <span>Quick Edit</span>
+                  <span>ID: ${escapeHtml(item.id.slice(-6))}</span>
+                </div>
+                <div class="admin-price-row">
+                  <input
+                    type="text"
+                    class="admin-input tabular"
+                    data-price-input="${escapeHtml(item.id)}"
+                    value="${escapeHtml(item.price)}"
+                    aria-label="Edit price for ${escapeHtml(item.title)}"
+                  />
+                  <button
+                    type="button"
+                    class="btn-save-inline"
+                    data-action="save-price"
+                    data-id="${escapeHtml(item.id)}"
+                  >
+                    Save
+                  </button>
+                </div>
+                <div class="admin-controls-row">
+                  <div class="status-switch-group" role="group" aria-label="Change listing status">
+                    ${["Available", "Rented", "Sold"]
+                      .map(
+                        (st) => `
+                          <button
+                            type="button"
+                            class="status-switch-btn ${item.status === st ? "is-active" : ""}"
+                            data-action="set-status"
+                            data-id="${escapeHtml(item.id)}"
+                            data-status="${st}"
+                          >
+                            ${st}
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-delete-inline ${state.pendingDeleteId === item.id ? "is-confirming" : ""}"
+                    data-action="delete-listing"
+                    data-id="${escapeHtml(item.id)}"
+                    aria-label="Delete ${escapeHtml(item.title)}"
+                  >
+                    <i data-lucide="trash-2" class="icon-sm"></i>
+                    <span>${state.pendingDeleteId === item.id ? "Confirm" : "Del"}</span>
+                  </button>
+                </div>
+              </div>
+            `
+            : "";
+
+          return `
+            <article class="listing-card ${isClosed ? "is-closed" : ""}" data-listing-id="${escapeHtml(item.id)}">
+              <div class="listing-media">
+                <img
+                  class="listing-image"
+                  src="${escapeHtml(item.image)}"
+                  alt="${escapeHtml(item.title)}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallbackImg}';"
+                />
+                ${isClosed ? `<span class="status-corner-badge">${escapeHtml(closedLabel)}</span>` : ""}
+              </div>
+
+              <div class="listing-body">
+                <div class="listing-meta-row">
+                  <span class="listing-type-tag">${escapeHtml(item.type)}</span>
+                  <span class="listing-status-text">${escapeHtml(item.status)}</span>
+                </div>
+
+                <h3 class="listing-title">${escapeHtml(item.title)}</h3>
+                <p class="listing-price tabular">${escapeHtml(item.price)}</p>
+
+                <div class="listing-specs tabular">
+                  <span class="spec-item">
+                    <i data-lucide="bed-double" class="icon-sm"></i>
+                    <span>${escapeHtml(item.beds)} Beds</span>
+                  </span>
+                  <span class="spec-item">
+                    <i data-lucide="bath" class="icon-sm"></i>
+                    <span>${escapeHtml(item.baths)} Baths</span>
+                  </span>
+                  <span class="spec-item">
+                    <i data-lucide="maximize-2" class="icon-sm"></i>
+                    <span>${escapeHtml(item.sqft)} sqft</span>
+                  </span>
+                </div>
+
+                <div class="listing-cta">
+                  <a
+                    class="${ctaClass}"
+                    href="${escapeHtml(waHref)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i data-lucide="${ctaIcon}" class="icon"></i>
+                    <span>${ctaLabel}</span>
+                  </a>
+                </div>
+              </div>
+
+              ${adminControlsHtml}
+            </article>
+          `;
+        })
+        .join("");
+
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       功能 5：弹窗控制（Agent Login / Add New Listing）
+       ========================================================================= */
+    function openModal(modalEl) {
+      modalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+      refreshIcons();
+    }
+
+    function closeModal(modalEl) {
+      modalEl.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function openLoginModal() {
+      els.loginError.hidden = true;
+      els.loginError.textContent = "";
+
+      if (state.mode === "live") {
+        els.demoLoginFields.hidden = true;
+        els.firebaseLoginFields.hidden = false;
+        els.loginSubmitBtn.textContent = "Sign In";
+        openModal(els.loginModal);
+        setTimeout(() => els.fbEmailInput.focus(), 40);
+      } else {
+        els.demoLoginFields.hidden = false;
+        els.firebaseLoginFields.hidden = true;
+        els.demoPinInput.value = "";
+        els.loginSubmitBtn.textContent = "Unlock Admin";
+        openModal(els.loginModal);
+        setTimeout(() => els.demoPinInput.focus(), 40);
+      }
+    }
+
+    function renderPresetThumbs() {
+      els.presetThumbs.innerHTML = PRESET_PHOTOS.map(
+        (url, idx) => `
+          <button
+            type="button"
+            class="preset-thumb-btn ${idx === 0 ? "is-selected" : ""}"
+            data-preset-url="${escapeHtml(url)}"
+            aria-label="Select sample architectural photo ${idx + 1}"
+          >
+            <img src="${escapeHtml(url)}" alt="Sample photo ${idx + 1}" loading="lazy" />
+          </button>
+        `
+      ).join("");
+    }
+
+    /* =========================================================================
+       事件绑定
+       ========================================================================= */
+    function bindEvents() {
+      // 头像离线兜底
+      els.agentAvatar.addEventListener("error", () => {
+        els.agentAvatar.src = createFallbackSvg("MT");
+      });
+
+      // 一键下载 .vcf 通讯录
+      els.saveContactBtn.addEventListener("click", downloadVCard);
+
+      // 房源筛选标签
+      els.filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.filter = tab.dataset.filter;
+          els.filterTabs.forEach((btn) => {
+            const active = btn === tab;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderListings();
+        });
+      });
+
+      // 房贷月供计算器实时响应
+      [els.calcPrice, els.calcDownpayment, els.calcRate, els.calcTenure].forEach((input) => {
+        input.addEventListener("input", updateMortgageCalculator);
+      });
+
+      // 房源卡片内嵌管理控件事件委托（改价 / 改状态 / 两步删除）
+      els.listingsGrid.addEventListener("click", async (event) => {
+        const btn = event.target.closest("[data-action]");
+        if (!btn || !state.isAdmin) return;
+
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        try {
+          if (action === "save-price") {
+            const input = els.listingsGrid.querySelector(`[data-price-input="${CSS.escape(id)}"]`);
+            if (input) await persistPriceChange(id, input.value);
+          } else if (action === "set-status") {
+            const nextStatus = btn.dataset.status;
+            state.pendingDeleteId = null;
+            await persistStatusChange(id, nextStatus);
+          } else if (action === "delete-listing") {
+            if (state.pendingDeleteId === id) {
+              await persistDeleteListing(id);
+            } else {
+              state.pendingDeleteId = id;
+              renderListings();
+            }
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Action failed — please retry");
+        }
+      });
+
+      // 卡片内价格输入框支持按 Enter 直接保存
+      els.listingsGrid.addEventListener("keydown", async (event) => {
+        if (event.key !== "Enter") return;
+        const input = event.target.closest("[data-price-input]");
+        if (!input || !state.isAdmin) return;
+        event.preventDefault();
+        try {
+          await persistPriceChange(input.dataset.priceInput, input.value);
+        } catch (err) {
+          console.error(err);
+          showToast("Failed to save price");
+        }
+      });
+
+      // 页脚 Agent Login 入口
+      els.agentLoginTrigger.addEventListener("click", () => {
+        if (state.isAdmin) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("Admin mode is active at top bar");
+          return;
+        }
+        openLoginModal();
+      });
+
+      // 登录表单提交（双模式）
+      els.loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        els.loginError.hidden = true;
+
+        if (state.mode === "live" && state.fb) {
+          const email = els.fbEmailInput.value.trim();
+          const password = els.fbPasswordInput.value;
+          if (!email || !password) {
+            els.loginError.textContent = "Please enter both email and password.";
+            els.loginError.hidden = false;
+            return;
+          }
+          els.loginSubmitBtn.disabled = true;
+          els.loginSubmitBtn.textContent = "Signing in...";
+          try {
+            await state.fb.authMod.signInWithEmailAndPassword(state.fb.auth, email, password);
+            closeModal(els.loginModal);
+            showToast("Signed in to Cloud Admin");
+          } catch (err) {
+            els.loginError.textContent = "Invalid email or password. Please try again.";
+            els.loginError.hidden = false;
+          } finally {
+            els.loginSubmitBtn.disabled = false;
+            els.loginSubmitBtn.textContent = "Sign In";
+          }
+        } else {
+          const pin = els.demoPinInput.value.trim();
+          if (pin !== AGENT_PROFILE.demoPin) {
+            els.loginError.textContent = `Incorrect PIN. Use Demo PIN: ${AGENT_PROFILE.demoPin}`;
+            els.loginError.hidden = false;
+            els.demoPinInput.select();
+            return;
+          }
+          state.isAdmin = true;
+          try {
+            sessionStorage.setItem(STORAGE_KEY_DEMO_AUTH, "1");
+          } catch (e) {}
+          syncAdminChrome();
+          renderListings();
+          closeModal(els.loginModal);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("Admin Mode unlocked (Demo)");
+        }
+      });
+
+      // 顶部栏：新增房源 / 恢复 Demo 数据 / 退出登录
+      els.openAddModalBtn.addEventListener("click", () => {
+        els.addListingError.hidden = true;
+        els.addListingForm.reset();
+        els.newImage.value = PRESET_PHOTOS[0];
+        renderPresetThumbs();
+        openModal(els.addListingModal);
+        setTimeout(() => els.newTitle.focus(), 40);
+      });
+
+      els.presetThumbs.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-preset-url]");
+        if (!btn) return;
+        els.newImage.value = btn.dataset.presetUrl;
+        els.presetThumbs.querySelectorAll(".preset-thumb-btn").forEach((el) => {
+          el.classList.toggle("is-selected", el === btn);
+        });
+      });
+
+      els.addListingForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        els.addListingError.hidden = true;
+
+        const title = els.newTitle.value.trim();
+        const price = els.newPrice.value.trim();
+        const sqft = els.newSqft.value.trim();
+        const image = els.newImage.value.trim() || PRESET_PHOTOS[0];
+
+        if (!title || !price || !sqft) {
+          els.addListingError.textContent = "Please fill in property name, price, and built-up size.";
+          els.addListingError.hidden = false;
+          return;
+        }
+
+        try {
+          await persistNewListing({
+            title,
+            type: els.newType.value,
+            status: els.newStatus.value,
+            price,
+            beds: Math.max(0, parseInt(els.newBeds.value, 10) || 0),
+            baths: Math.max(1, parseInt(els.newBaths.value, 10) || 1),
+            sqft,
+            image
+          });
+          closeModal(els.addListingModal);
+        } catch (err) {
+          console.error(err);
+          els.addListingError.textContent = "Unable to publish listing. Please try again.";
+          els.addListingError.hidden = false;
+        }
+      });
+
+      els.resetDemoBtn.addEventListener("click", resetDemoData);
+
+      els.logoutBtn.addEventListener("click", async () => {
+        state.pendingDeleteId = null;
+        if (state.mode === "live" && state.fb) {
+          await state.fb.authMod.signOut(state.fb.auth);
+        } else {
+          state.isAdmin = false;
+          try {
+            sessionStorage.removeItem(STORAGE_KEY_DEMO_AUTH);
+          } catch (e) {}
+          syncAdminChrome();
+          renderListings();
+        }
+        showToast("Logged out of Admin Mode");
+      });
+
+      // 关闭弹窗（点击按钮 / 点击遮罩 / 按 ESC）
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modal = document.getElementById(btn.dataset.closeModal);
+          if (modal) closeModal(modal);
+        });
+      });
+
+      [els.loginModal, els.addListingModal].forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (!els.loginModal.hidden) closeModal(els.loginModal);
+        if (!els.addListingModal.hidden) closeModal(els.addListingModal);
+      });
+    }
+
+    /* =========================================================================
+       应用启动入口
+       ========================================================================= */
+    async function bootstrap() {
+      bindEvents();
+      updateMortgageCalculator();
+      renderPresetThumbs();
+
+      if (state.mode === "live") {
+        // 云端模式：加载 Firebase v10 Auth + Firestore
+        try {
+          await initFirebaseLiveMode();
+        } catch (err) {
+          console.warn("Firebase init failed, falling back to Demo Mode:", err);
+          state.mode = "demo";
+          state.listings = loadDemoListings();
+          showToast("Cloud unavailable — running in Demo Mode");
+        }
+      } else {
+        // 默认智能 Demo 模式：零配置即开即用
+        state.listings = loadDemoListings();
+        try {
+          state.isAdmin = sessionStorage.getItem(STORAGE_KEY_DEMO_AUTH) === "1";
+        } catch (e) {
+          state.isAdmin = false;
+        }
+      }
+
+      syncAdminChrome();
+      renderListings();
+      refreshIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", bootstrap);
+    window.addEventListener("load", refreshIcons);
+  </script>
+</body>
+</html>

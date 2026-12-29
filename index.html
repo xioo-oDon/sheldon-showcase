@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sheldon Lee · Web Showcase</title>
+  <meta name="description" content="Sheldon Lee 个人作品集总入口 — 个人品牌网站定制与精选网站案例展示。" />
+  <meta id="themeColorMeta" name="theme-color" content="#F4EFE6" />
+
+  <!-- Prevent flash of wrong theme before first paint -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('theme');
+        var saved = localStorage.getItem('sheldon_hub_theme');
+        var theme = (q === 'dark' || q === 'light') ? q : (saved === 'dark' || saved === 'light' ? saved : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#11100F' : '#F4EFE6');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Playfair Display (Serif) + Inter + Noto Sans SC (All SIL OFL-1.1 Free Commercial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       THEME TOKENS — Warm Ivory Gallery (light) & Vintage Darkroom (dark)
+    ═══════════════════════════════════════════════════════════════════════ */
+    :root,
+    html[data-theme="light"] {
+      --bg-base: #F4EFE6;
+      --text-primary: #1A1715;
+      --text-secondary: #786F66;
+      --text-subtle: rgba(26, 23, 21, 0.52);
+      --accent: #A87B4F;
+      --accent-soft: #C9A47E;
+      --border-hairline: rgba(26, 23, 21, 0.075);
+      --grid-line: rgba(26, 23, 21, 0.055);
+      --selection-bg: rgba(168, 123, 79, 0.22);
+
+      /* Backdrop layers */
+      --backdrop-grad: radial-gradient(ellipse 84% 66% at 50% 42%, #FAF7F1 0%, #F3EDE3 56%, #E8E0D3 100%);
+      --mirror-filter: blur(95px) saturate(1.22) brightness(1.06);
+      --mirror-opacity: 0.2;
+      --wash-mid: rgba(244, 239, 230, 0.56);
+      --wash-edge: rgba(235, 227, 214, 0.84);
+      --grain-opacity: 0.032;
+      --grain-blend: multiply;
+      --numeral-mobile: rgba(168, 123, 79, 0.075);
+      --numeral-desktop: rgba(26, 23, 21, 0.036);
+      --rail-color: rgba(26, 23, 21, 0.3);
+
+      /* Framed 16:10 showcase card */
+      --card-bg: linear-gradient(160deg, rgba(255, 253, 249, 0.94) 0%, rgba(246, 241, 233, 0.9) 100%);
+      --card-shadow:
+        0 24px 60px -22px rgba(42, 31, 20, 0.16),
+        0 8px 22px -10px rgba(42, 31, 20, 0.08),
+        0 0 0 1px rgba(26, 23, 21, 0.075);
+      --card-active-shadow:
+        0 38px 88px -26px rgba(42, 30, 18, 0.24),
+        0 14px 34px -14px rgba(42, 30, 18, 0.12),
+        0 0 0 1px rgba(168, 123, 79, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --viewport-bg: #EFE9DE;
+      --viewport-ring: rgba(26, 23, 21, 0.07);
+      --chrome-dot-1: rgba(26, 23, 21, 0.2);
+      --chrome-dot-2: rgba(26, 23, 21, 0.12);
+      --chrome-url: rgba(26, 23, 21, 0.55);
+      --photo-filter: none;
+      --photo-hover-filter: none;
+      --softener-shadow: inset 0 0 0 1px rgba(26, 23, 21, 0.065);
+      --softener-grad: none;
+      --hover-scrim: linear-gradient(to top, rgba(26, 23, 21, 0.24), transparent 55%);
+      --hover-cue-bg: rgba(26, 23, 21, 0.9);
+      --hover-cue-text: #FAF6F0;
+      --hover-cue-ring: rgba(250, 246, 240, 0.12);
+      --veil-bg: linear-gradient(180deg, rgba(244, 239, 230, 0.44) 0%, rgba(235, 228, 216, 0.64) 100%);
+      --plinth-line: linear-gradient(90deg, transparent 0%, rgba(168, 123, 79, 0.34) 50%, transparent 100%);
+      --plinth-glow: transparent;
+
+      /* Buttons & Pills */
+      --toggle-bg: rgba(255, 253, 249, 0.72);
+      --toggle-hover-bg: rgba(26, 23, 21, 0.07);
+      --toggle-text: #4F4740;
+      --toggle-ring: rgba(26, 23, 21, 0.11);
+
+      --wa-bg: #1A1715;
+      --wa-text: #FAF6F0;
+      --wa-icon: #C9A47E;
+      --wa-ring: transparent;
+      --wa-shadow: 0 6px 18px rgba(26, 23, 21, 0.14);
+      --wa-hover-bg: #A87B4F;
+      --wa-hover-text: #FAF6F0;
+
+      --cta-bg: #1A1715;
+      --cta-text: #FAF6F0;
+      --cta-shadow: 0 10px 26px rgba(26, 23, 21, 0.18);
+      --cta-hover-bg: #A87B4F;
+      --cta-hover-text: #FAF6F0;
+
+      --tag-bg: rgba(168, 123, 79, 0.09);
+      --tag-text: rgba(26, 23, 21, 0.76);
+      --tag-ring: rgba(168, 123, 79, 0.22);
+
+      --arrow-bg: rgba(255, 253, 249, 0.84);
+      --arrow-text: #1A1715;
+      --arrow-shadow: 0 10px 26px -8px rgba(42, 31, 20, 0.14), 0 0 0 1px rgba(26, 23, 21, 0.08);
+      --arrow-hover-bg: #1A1715;
+      --arrow-hover-text: #FAF6F0;
+      --arrow-hover-shadow: 0 14px 32px -8px rgba(26, 23, 21, 0.28);
+
+      --mob-btn-bg: rgba(250, 246, 240, 0.92);
+      --mob-btn-ring: rgba(26, 23, 21, 0.14);
+
+      --indicator-active: #A87B4F;
+      --indicator-idle: rgba(26, 23, 21, 0.2);
+      --indicator-hover: rgba(26, 23, 21, 0.46);
+
+      /* Fallback placeholder palette */
+      --ph-bg: #F3EDE3;
+      --ph-grid: rgba(26, 23, 21, 0.04);
+      --ph-glow: radial-gradient(circle, rgba(201, 164, 126, 0.28) 0%, rgba(201, 164, 126, 0.06) 55%, transparent 75%);
+      --ph-border: rgba(26, 23, 21, 0.08);
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #11100F;
+      --text-primary: #F3ECE1;
+      --text-secondary: #9A9085;
+      --text-subtle: rgba(243, 236, 225, 0.5);
+      --accent: #C9A47E;
+      --accent-soft: #C9A47E;
+      --border-hairline: rgba(243, 236, 225, 0.07);
+      --grid-line: rgba(243, 236, 225, 0.032);
+      --selection-bg: rgba(201, 164, 126, 0.28);
+
+      /* Backdrop layers */
+      --backdrop-grad: radial-gradient(ellipse 78% 62% at 50% 48%, rgba(44, 36, 29, 0.72) 0%, rgba(22, 19, 17, 0.88) 54%, #0E0D0C 100%);
+      --mirror-filter: blur(88px) saturate(1.12) brightness(0.46) sepia(0.18);
+      --mirror-opacity: 0.48;
+      --wash-mid: rgba(17, 16, 15, 0.32);
+      --wash-edge: rgba(12, 11, 10, 0.86);
+      --grain-opacity: 0.04;
+      --grain-blend: normal;
+      --numeral-mobile: rgba(201, 164, 126, 0.045);
+      --numeral-desktop: rgba(243, 236, 225, 0.032);
+      --rail-color: rgba(243, 236, 225, 0.22);
+
+      /* Smoked obsidian-bronze glass card */
+      --card-bg: linear-gradient(155deg, rgba(44, 38, 33, 0.78) 0%, rgba(24, 21, 18, 0.88) 55%, rgba(19, 17, 15, 0.94) 100%);
+      --card-shadow:
+        0 34px 90px -24px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(243, 236, 225, 0.08),
+        inset 0 1px 0 rgba(243, 236, 225, 0.09);
+      --card-active-shadow:
+        0 44px 120px -24px rgba(0, 0, 0, 0.92),
+        0 18px 50px -20px rgba(201, 164, 126, 0.22),
+        0 0 0 1px rgba(201, 164, 126, 0.24),
+        inset 0 1px 0 rgba(243, 236, 225, 0.14);
+      --viewport-bg: #171513;
+      --viewport-ring: rgba(17, 16, 15, 0.38);
+      --chrome-dot-1: rgba(243, 236, 225, 0.22);
+      --chrome-dot-2: rgba(243, 236, 225, 0.14);
+      --chrome-url: rgba(243, 236, 225, 0.5);
+      --photo-filter: brightness(0.93) contrast(1.02) sepia(0.055);
+      --photo-hover-filter: brightness(0.99) contrast(1.02) sepia(0.015);
+      --softener-shadow: inset 0 0 38px rgba(17, 14, 11, 0.22), inset 0 0 0 1px rgba(17, 16, 15, 0.18);
+      --softener-grad: linear-gradient(180deg, rgba(22, 18, 14, 0.08) 0%, transparent 14%, transparent 84%, rgba(17, 15, 13, 0.22) 100%);
+      --hover-scrim: linear-gradient(to top, rgba(17, 16, 15, 0.6), transparent 55%);
+      --hover-cue-bg: rgba(17, 16, 15, 0.84);
+      --hover-cue-text: #F3ECE1;
+      --hover-cue-ring: rgba(201, 164, 126, 0.32);
+      --veil-bg: radial-gradient(circle at center, rgba(20, 17, 15, 0.72) 0%, rgba(14, 13, 12, 0.9) 100%);
+      --plinth-line: linear-gradient(90deg, transparent 0%, rgba(201, 164, 126, 0.34) 50%, transparent 100%);
+      --plinth-glow: radial-gradient(ellipse at center, rgba(201, 164, 126, 0.24) 0%, transparent 72%);
+
+      /* Buttons & Pills */
+      --toggle-bg: rgba(243, 236, 225, 0.055);
+      --toggle-hover-bg: rgba(201, 164, 126, 0.14);
+      --toggle-text: rgba(243, 236, 225, 0.82);
+      --toggle-ring: rgba(243, 236, 225, 0.12);
+
+      --wa-bg: rgba(201, 164, 126, 0.13);
+      --wa-text: #F3ECE1;
+      --wa-icon: #C9A47E;
+      --wa-ring: rgba(201, 164, 126, 0.35);
+      --wa-shadow: none;
+      --wa-hover-bg: #C9A47E;
+      --wa-hover-text: #11100F;
+
+      --cta-bg: #F3ECE1;
+      --cta-text: #11100F;
+      --cta-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 164, 126, 0.16);
+      --cta-hover-bg: #C9A47E;
+      --cta-hover-text: #11100F;
+
+      --tag-bg: rgba(201, 164, 126, 0.09);
+      --tag-text: rgba(243, 236, 225, 0.78);
+      --tag-ring: rgba(201, 164, 126, 0.22);
+
+      --arrow-bg: rgba(26, 23, 20, 0.64);
+      --arrow-text: #F3ECE1;
+      --arrow-shadow: 0 0 0 1px rgba(243, 236, 225, 0.1), 0 12px 30px rgba(0, 0, 0, 0.45);
+      --arrow-hover-bg: rgba(201, 164, 126, 0.18);
+      --arrow-hover-text: #C9A47E;
+      --arrow-hover-shadow: 0 0 0 1px rgba(201, 164, 126, 0.4), 0 14px 34px rgba(0, 0, 0, 0.55);
+
+      --mob-btn-bg: rgba(201, 164, 126, 0.08);
+      --mob-btn-ring: rgba(201, 164, 126, 0.25);
+
+      --indicator-active: #C9A47E;
+      --indicator-idle: rgba(243, 236, 225, 0.24);
+      --indicator-hover: rgba(243, 236, 225, 0.55);
+
+      /* Fallback placeholder palette */
+      --ph-bg: #161412;
+      --ph-grid: rgba(243, 236, 225, 0.03);
+      --ph-glow: radial-gradient(circle, rgba(201, 164, 126, 0.22) 0%, rgba(201, 164, 126, 0.05) 55%, transparent 75%);
+      --ph-border: rgba(243, 236, 225, 0.07);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior: none;
+      transition: background-color 520ms var(--ease-editorial), color 420ms var(--ease-editorial);
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--text-primary);
+    }
+
+    /* ── Atmospheric Canvas Layers ─────────────────────────────────────────── */
+    .canvas-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--backdrop-grad);
+      transition: background 600ms var(--ease-editorial);
+    }
+
+    .ambient-mirror-wrap {
+      position: fixed;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-mirror {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      filter: var(--mirror-filter);
+      transform: scale(1.16);
+      opacity: 0;
+      transition: opacity 900ms var(--ease-editorial), filter 600ms ease;
+      will-change: opacity;
+    }
+
+    .ambient-mirror.is-visible {
+      opacity: var(--mirror-opacity);
+    }
+
+    .ambient-wash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: background 700ms var(--ease-editorial);
+    }
+
+    .editorial-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background-image:
+        linear-gradient(90deg, transparent calc(50% - 465px), var(--grid-line) calc(50% - 465px), var(--grid-line) calc(50% - 464px), transparent calc(50% - 464px)),
+        linear-gradient(90deg, transparent calc(50% + 464px), var(--grid-line) calc(50% + 464px), var(--grid-line) calc(50% + 465px), transparent calc(50% + 465px));
+    }
+
+    @media (max-width: 1024px) {
+      .editorial-grid {
+        background-image: none;
+      }
+    }
+
+    .backdrop-numeral {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      z-index: 4;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(150px, 34vw, 430px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--numeral-mobile);
+      transform: translate3d(-50%, -50%, 0);
+      transition: color 500ms ease, opacity 420ms var(--ease-editorial);
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      .backdrop-numeral {
+        top: 46%;
+        color: var(--numeral-desktop);
+      }
+    }
+
+    .surface-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: var(--grain-blend);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+    }
+
+    .side-rail {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      color: var(--rail-color);
+      transition: color 450ms ease;
+    }
+
+    /* ── Semantic Theme Surfaces & Controls ────────────────────────────────── */
+    .theme-header {
+      border-bottom: 1px solid var(--border-hairline);
+      transition: border-color 450ms ease;
+    }
+
+    .theme-footer {
+      border-top: 1px solid var(--border-hairline);
+      transition: border-color 450ms ease;
+    }
+
+    .text-t-primary { color: var(--text-primary); }
+    .text-t-secondary { color: var(--text-secondary); }
+    .text-t-accent { color: var(--accent); }
+    .bg-t-divider { background-color: var(--border-hairline); }
+
+    .brand-dot {
+      background-color: var(--accent);
+      box-shadow: 0 0 11px rgba(168, 123, 79, 0.65);
+    }
+
+    .theme-toggle-btn {
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      box-shadow: 0 0 0 1px var(--toggle-ring);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 240ms var(--ease-editorial);
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--toggle-hover-bg);
+      color: var(--text-primary);
+    }
+
+    .theme-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wa-pill {
+      background: var(--wa-bg);
+      color: var(--wa-text);
+      box-shadow: var(--wa-shadow), 0 0 0 1px var(--wa-ring);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .wa-pill svg {
+      color: var(--wa-icon);
+      transition: color 320ms ease;
+    }
+
+    .wa-pill:hover {
+      background: var(--wa-hover-bg);
+      color: var(--wa-hover-text);
+      box-shadow: 0 0 0 1px var(--wa-hover-bg);
+    }
+
+    .wa-pill:hover svg {
+      color: var(--wa-hover-text);
+    }
+
+    .meta-tag-pill {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      box-shadow: 0 0 0 1px var(--tag-ring);
+      transition: background-color 420ms ease, color 420ms ease, box-shadow 420ms ease;
+    }
+
+    .cta-pill {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      box-shadow: var(--cta-shadow);
+      transition: background-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+    }
+
+    .cta-pill:hover {
+      background: var(--cta-hover-bg);
+      color: var(--cta-hover-text);
+    }
+
+    .mob-nav-btn {
+      background: var(--mob-btn-bg);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--mob-btn-ring);
+      transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 200ms ease;
+    }
+
+    /* ── Stage & Framed 16:10 Showcase Cards ───────────────────────────────── */
+    .carousel-stage {
+      --card-w: min(62vw, 830px, calc((100dvh - 370px) * 1.56));
+      position: relative;
+      width: 100%;
+      height: calc(var(--card-w) * 0.645 + 24px);
+      min-height: 205px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1650px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .carousel-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 1024px) {
+      .carousel-stage {
+        --card-w: min(74vw, 720px, calc((100dvh - 355px) * 1.56));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .carousel-stage {
+        --card-w: min(82vw, calc((100dvh - 355px) * 1.56));
+        min-height: 192px;
+      }
+    }
+
+    .slide-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--card-w);
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      box-shadow: var(--card-shadow);
+      transition: box-shadow 520ms var(--ease-editorial), background 520ms ease;
+    }
+
+    @media (max-width: 640px) {
+      .slide-card {
+        padding: 5px;
+        border-radius: 14px;
+      }
+    }
+
+    .slide-card.is-active {
+      box-shadow: var(--card-active-shadow);
+    }
+
+    .slide-chrome-dot-1 { background-color: var(--chrome-dot-1); }
+    .slide-chrome-dot-2 { background-color: var(--chrome-dot-2); }
+    .slide-chrome-url { color: var(--chrome-url); }
+
+    .slide-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--viewport-bg);
+      box-shadow: inset 0 0 0 1px var(--viewport-ring);
+      transition: background-color 450ms ease;
+    }
+
+    .slide-photo {
+      filter: var(--photo-filter);
+      transition:
+        transform 800ms var(--ease-editorial),
+        filter 520ms var(--ease-editorial),
+        opacity 650ms ease;
+    }
+
+    .slide-media {
+      transition: transform 800ms var(--ease-editorial), opacity 650ms ease;
+    }
+
+    .slide-edge-softener {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow: var(--softener-shadow);
+      background: var(--softener-grad);
+      transition: box-shadow 450ms ease, background 450ms ease;
+    }
+
+    .slide-hover-scrim {
+      background: var(--hover-scrim);
+      opacity: 0;
+      transition: opacity 420ms var(--ease-editorial);
+    }
+
+    .slide-hover-cue {
+      background: var(--hover-cue-bg);
+      color: var(--hover-cue-text);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--hover-cue-ring);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 340ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+    }
+
+    @media (hover: hover) {
+      .slide-card.is-active:hover .slide-photo {
+        transform: scale(1.024);
+        filter: var(--photo-hover-filter);
+      }
+
+      .slide-card.is-active:hover .slide-media {
+        transform: scale(1.024);
+      }
+
+      .slide-card.is-active:hover .slide-hover-cue {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .slide-card.is-active:hover .slide-hover-scrim {
+        opacity: 1;
+      }
+    }
+
+    .slide-depth-veil {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--veil-bg);
+      pointer-events: none;
+      z-index: 15;
+      will-change: opacity;
+      transition: background 500ms ease;
+    }
+
+    .stage-plinth {
+      width: min(50vw, 620px);
+      height: 1px;
+      background: var(--plinth-line);
+      position: relative;
+      transition: background 500ms ease;
+    }
+
+    .stage-plinth::after {
+      content: '';
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      top: -8px;
+      height: 18px;
+      background: var(--plinth-glow);
+      filter: blur(8px);
+      pointer-events: none;
+      transition: background 500ms ease;
+    }
+
+    .meta-container {
+      width: min(62vw, 830px, calc((100dvh - 370px) * 1.56));
+    }
+
+    @media (max-width: 1024px) {
+      .meta-container {
+        width: min(74vw, 720px, calc((100dvh - 355px) * 1.56));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .meta-container {
+        width: min(84vw, 460px);
+      }
+    }
+
+    .meta-transition {
+      transition: opacity 320ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+    }
+
+    .meta-transition.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .nav-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--arrow-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--arrow-text);
+      box-shadow: var(--arrow-shadow);
+      transition:
+        transform 280ms var(--ease-editorial),
+        background-color 280ms ease,
+        color 280ms ease,
+        opacity 280ms ease,
+        box-shadow 280ms ease;
+    }
+
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--arrow-hover-bg);
+      color: var(--arrow-hover-text);
+      box-shadow: var(--arrow-hover-shadow);
+      transform: scale(1.05);
+    }
+
+    .nav-arrow:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Progress indicator driven cleanly by CSS variables so theme switches update instantly */
+    .indicator-dot {
+      height: 3px;
+      width: 8px;
+      border-radius: 9999px;
+      background-color: var(--indicator-idle);
+      transition: width 420ms var(--ease-editorial), background-color 320ms ease, opacity 320ms ease;
+    }
+
+    .indicator-btn:hover .indicator-dot {
+      background-color: var(--indicator-hover);
+    }
+
+    .indicator-btn[aria-current="true"] .indicator-dot {
+      width: 32px;
+      background-color: var(--indicator-active);
+    }
+
+    .cta-arrow {
+      transition: transform 320ms var(--ease-editorial);
+    }
+
+    .cta-link:hover .cta-arrow {
+      transform: translate(2.5px, -2.5px);
+    }
+
+    .footer-wa-link {
+      color: var(--text-primary);
+      opacity: 0.8;
+      transition: color 260ms ease, opacity 260ms ease;
+    }
+
+    .footer-wa-link:hover {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Theme-aware fallback placeholder */
+    .ph-surface {
+      background-color: var(--ph-bg);
+    }
+
+    .ph-grid {
+      background-image:
+        linear-gradient(var(--ph-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ph-grid) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .ph-glow {
+      background: var(--ph-glow);
+    }
+
+    .ph-border-top {
+      border-top: 1px solid var(--ph-border);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide-media,
+      .slide-photo,
+      .meta-transition,
+      .ambient-mirror,
+      .indicator-dot,
+      .nav-arrow,
+      html,
+      body {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  <!-- Layered Theme-Aware Atmosphere -->
+  <div class="canvas-backdrop" aria-hidden="true"></div>
+  <div id="ambientMirrorWrap" class="ambient-mirror-wrap" aria-hidden="true"></div>
+  <div id="ambientWash" class="ambient-wash" aria-hidden="true"></div>
+  <div class="editorial-grid" aria-hidden="true"></div>
+  <div id="backdropNumeral" class="backdrop-numeral" aria-hidden="true">01</div>
+  <div class="surface-grain" aria-hidden="true"></div>
+
+  <!-- Whisper-quiet ultra-wide gallery side rails (kept behind carousel slides) -->
+  <div class="pointer-events-none fixed top-1/2 left-5 z-[4] hidden -translate-y-1/2 items-center gap-3 text-[10px] font-light tracking-[0.26em] 2xl:flex" aria-hidden="true">
+    <span class="side-rail uppercase">Selected Web Archive · 2026</span>
+  </div>
+  <div class="pointer-events-none fixed top-1/2 right-5 z-[4] hidden -translate-y-1/2 items-center gap-3 text-[10px] font-light tracking-[0.26em] 2xl:flex" aria-hidden="true">
+    <span class="side-rail uppercase">Kuala Lumpur · Custom Brand Sites</span>
+  </div>
+
+  <!-- Three-band single-viewport shell -->
+  <div class="relative z-10 flex h-[100dvh] w-full flex-col justify-between overflow-hidden">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         1. TOP NAVIGATION
+    ═══════════════════════════════════════════════════════════════ -->
+    <header class="theme-header w-full shrink-0 px-4 py-3.5 sm:px-10 sm:py-4 lg:px-14">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand Mark -->
+        <a
+          href="#"
+          id="brandLink"
+          class="group inline-flex min-w-0 items-center gap-1.5 text-t-primary transition-opacity hover:opacity-85 sm:gap-2.5"
+          aria-label="Sheldon Lee Web Showcase"
+        >
+          <span class="brand-dot h-1.5 w-1.5 shrink-0 rounded-full"></span>
+          <span id="brandName" class="shrink-0 text-[12.5px] font-medium tracking-[0.04em] sm:text-sm sm:tracking-[0.05em]">
+            Sheldon Lee
+          </span>
+          <span class="hidden shrink-0 text-t-accent opacity-75 min-[420px]:inline" aria-hidden="true">·</span>
+          <span id="brandLabel" class="hidden truncate text-[11px] font-normal tracking-[0.05em] text-t-secondary min-[420px]:inline sm:text-[13px] sm:tracking-[0.08em]">
+            Web Showcase
+          </span>
+        </a>
+
+        <!-- Right Controls: Theme Toggle + Restrained WhatsApp Inquiry -->
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <!-- One-Click Theme Switcher (浅色画廊 / 深色暗房) -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="theme-toggle-btn inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-full text-[11.5px] font-medium tracking-[0.02em] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2 sm:text-[12.5px]"
+            aria-label="切换浅色画廊或深色暗房主题"
+            title="切换浅色画廊 / 深色暗房"
+          >
+            <!-- Moon Icon (shown in Light Gallery -> click to enter Darkroom) -->
+            <svg
+              id="iconMoon"
+              class="h-3.5 w-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <!-- Sun Icon (shown in Darkroom -> click to enter Light Gallery) -->
+            <svg
+              id="iconSun"
+              class="hidden h-3.5 w-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span id="themeToggleText" class="hidden sm:inline">深色暗房</span>
+          </button>
+
+          <!-- WhatsApp Inquiry Button -->
+          <a
+            id="navWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-pill inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] font-medium tracking-[0.02em] sm:gap-2 sm:px-5 sm:py-2 sm:text-[13px]"
+          >
+            <svg
+              class="h-3.5 w-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.98c0 1.76.46 3.48 1.34 4.99L2 22l5.17-1.35a9.95 9.95 0 0 0 4.86 1.25h.01c5.51 0 9.98-4.47 9.98-9.98 0-2.67-1.04-5.17-2.93-7.06A9.92 9.92 0 0 0 12.03 2Zm5.82 14.12c-.25.7-1.45 1.33-2.01 1.41-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+            </svg>
+            <span id="navWhatsappText">WhatsApp 咨询</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         2. MIDDLE MAIN STAGE (Headline + Coverflow Carousel + Metadata)
+    ═══════════════════════════════════════════════════════════════ -->
+    <main class="flex min-h-0 flex-1 flex-col items-center justify-center">
+      <!-- Subtle Gallery Header Row + Minimal One-Line Headline -->
+      <section class="w-full shrink-0 px-5 text-center sm:px-10">
+        <div class="mx-auto mb-1.5 hidden max-w-[920px] items-center justify-between text-[10px] tracking-[0.2em] text-t-secondary opacity-75 uppercase lg:flex">
+          <span>+ SHELDON LEE · EXHIBITION</span>
+          <span>KUALA LUMPUR, MY +</span>
+        </div>
+        <h1
+          id="heroTitle"
+          class="font-serif text-[21px] font-normal leading-tight tracking-[-0.015em] text-t-primary sm:text-[30px] md:text-[34px]"
+        >
+          One link that holds your <span class="italic text-t-accent">best work.</span>
+        </h1>
+        <p
+          id="heroSubtitle"
+          class="mt-1 text-[10.5px] font-normal tracking-[0.15em] text-t-secondary sm:mt-1.5 sm:text-[12px] sm:tracking-[0.18em]"
+        >
+          个人品牌网站定制 · CURATED WEB SHOWCASE
+        </p>
+      </section>
+
+      <!-- Full-Width Horizontal Coverflow Stage -->
+      <section
+        id="carouselRegion"
+        class="relative mt-2.5 flex w-full shrink-0 items-center justify-center sm:mt-3.5"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Website Showcase Carousel"
+      >
+        <!-- Slides Track -->
+        <div id="carouselStage" class="carousel-stage"></div>
+
+        <!-- Subtle Floating Arrow Controls (Desktop / Tablet) -->
+        <button
+          id="prevBtn"
+          type="button"
+          class="nav-arrow absolute left-3 z-30 hidden sm:inline-flex md:left-7 lg:left-14"
+          aria-label="上一个案例 / Previous project"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <button
+          id="nextBtn"
+          type="button"
+          class="nav-arrow absolute right-3 z-30 hidden sm:inline-flex md:right-7 lg:right-14"
+          aria-label="下一个案例 / Next project"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Delicate Plinth Line grounding the active showcase -->
+      <div class="stage-plinth mt-1.5 shrink-0 sm:mt-2" aria-hidden="true"></div>
+
+      <!-- Linked Active Case Info & CTA -->
+      <section
+        id="metaSection"
+        class="meta-container meta-transition mt-3 shrink-0 sm:mt-3.5"
+        aria-live="polite"
+      >
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+          <!-- Case Index, Tag, Title & One-line Bilingual Intro -->
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10.5px] tracking-[0.14em] uppercase">
+              <span id="metaIndex" class="font-semibold tabular-nums text-t-accent">01 / 02</span>
+              <span class="h-[1px] w-4 opacity-40" style="background-color: var(--accent);" aria-hidden="true"></span>
+              <span
+                id="metaTag"
+                class="meta-tag-pill rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-[0.12em]"
+              >
+                DESIGN · VIDEO · AI MOTION
+              </span>
+            </div>
+
+            <h2
+              id="metaTitle"
+              class="mt-1.5 truncate font-serif text-[20px] font-normal tracking-[-0.01em] text-t-primary sm:text-[25px]"
+            >
+              Sheldon Lee · Design &amp; Motion
+            </h2>
+
+            <p
+              id="metaSubtitle"
+              class="mt-0.5 line-clamp-2 text-[12px] font-normal leading-relaxed text-t-secondary sm:line-clamp-1 sm:text-[13px]"
+            >
+              设计 / 视频剪辑与 AI 动画个人站 · Bilingual Multimedia Design &amp; Video Portfolio
+            </p>
+          </div>
+
+          <!-- Open Experience CTA Button -->
+          <div class="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+            <!-- Mobile inline prev/next micro controls -->
+            <div class="flex items-center gap-2 sm:hidden">
+              <button
+                id="mobilePrevBtn"
+                type="button"
+                class="mob-nav-btn inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm active:scale-95 disabled:opacity-30"
+                aria-label="上一个案例"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                id="mobileNextBtn"
+                type="button"
+                class="mob-nav-btn inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm active:scale-95 disabled:opacity-30"
+                aria-label="下一个案例"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <a
+              id="metaCta"
+              href="#"
+              class="cta-link cta-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-medium tracking-[0.03em] sm:px-6 sm:py-2.5 sm:text-[13px]"
+            >
+              <span id="metaCtaText">打开体验</span>
+              <span class="cta-arrow inline-block text-[14px] leading-none" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         3. BOTTOM MINIMAL BAR
+    ═══════════════════════════════════════════════════════════════ -->
+    <footer class="theme-footer w-full shrink-0 px-5 py-3 sm:px-10 sm:py-3.5 lg:px-14">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <!-- Left: Live Counter + Explore Hint -->
+        <div class="flex items-center gap-3 text-[11px] tracking-[0.08em] text-t-secondary">
+          <span id="footerCounter" class="font-medium tabular-nums text-t-primary opacity-85">01 / 02</span>
+          <span class="bg-t-divider hidden h-3 w-[1px] md:inline-block" aria-hidden="true"></span>
+          <span id="footerHint" class="hidden font-normal text-t-secondary md:inline">
+            Drag / Scroll to explore
+          </span>
+        </div>
+
+        <!-- Center: Clickable Progress Bar / Dot Indicator -->
+        <nav
+          id="progressIndicators"
+          class="flex items-center justify-center gap-1"
+          aria-label="选择作品案例 / Select showcase item"
+        ></nav>
+
+        <!-- Right: Minimal Copyright + WhatsApp Shortcut -->
+        <div class="flex items-center justify-end gap-3 text-[11px] font-normal tracking-[0.04em] text-t-secondary">
+          <span id="footerCopyright" class="hidden sm:inline">© 2026 Sheldon Lee</span>
+          <span class="bg-t-divider hidden h-3 w-[1px] sm:inline-block" aria-hidden="true"></span>
+          <a
+            id="footerWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-wa-link inline-flex items-center gap-1 font-medium"
+          >
+            <span id="footerWhatsappText">WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       集中配置区（以后新增案例、换图、改默认主题、改 WhatsApp 号码只需修改这里）
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <script>
+    const HUB_CONFIG = {
+      // ── 1. 默认视觉主题：'light'（暖米白画廊）或 'dark'（复古深色暗房）────
+      defaultTheme: 'light',
+
+      // ── 2. 品牌与页面文案 ────────────────────────────────────────────────
+      brand: {
+        name: 'Sheldon Lee',
+        label: 'Web Showcase',
+        heroTitlePrefix: 'One link that holds your ',
+        heroTitleAccent: 'best work.',
+        heroSubtitle: '个人品牌网站定制 · CURATED WEB SHOWCASE',
+        ctaLabel: '打开体验',
+        hintDesktop: 'Drag / Scroll to explore',
+        hintTouch: 'Swipe to explore',
+        copyright: '© 2026 Sheldon Lee',
+        themeLabelToDark: '深色暗房',
+        themeLabelToLight: '浅色画廊',
+      },
+
+      // ── 3. WhatsApp 咨询配置（国际区号 + 纯数字手机号，不含 + 和空格）──────
+      whatsapp: {
+        phone: '601161021138', // 马来西亚号码 +60 11-6102 1138，可随时修改
+        presetMessage:
+          'Hi Sheldon! I saw your Web Showcase Hub and would love to inquire about custom personal brand website design. 你好，看了你的作品集总入口，想咨询个人品牌网站定制与报价。',
+        navLabel: 'WhatsApp 咨询',
+        footerLabel: 'WhatsApp',
+      },
+
+      // ── 4. 跳转行为配置 ──────────────────────────────────────────────────
+      // true = 在新标签页打开案例网站（方便客户看完回到总入口继续浏览）
+      // false = 当前页面直接跳转
+      openInNewTab: true,
+
+      // ── 5. 作品案例数组（按顺序展示，随时追加新对象即可扩展 03 / 04...）───
+      // 封面图建议：16:10 宽屏截图（如 1600×1000px JPG/WebP），放进同目录 ./images/ 文件夹：
+      //   - ./images/preview-designer.jpg
+      //   - ./images/preview-photography.jpg
+      //   - ./images/preview-ren.jpg
+      PROJECTS: [
+        {
+          title: 'Sheldon Lee · Design & Motion',
+          subtitle: '设计 / 视频剪辑与 AI 动画个人站 · Bilingual Multimedia Design & Video Portfolio',
+          coverImage: './images/preview-designer.jpg',
+          // 已直连你的线上正式站；若后续部署在同一域名子目录，可改为 './designer/'
+          url: 'https://sheldon-lee-portfolio.netlify.app/',
+          tag: 'DESIGN · VIDEO · AI MOTION',
+          // 可选氛围色调增强（新增案例时可省略）
+          accentLight: 'rgba(218, 168, 114, 0.14)',
+          accentDark: 'rgba(218, 168, 114, 0.22)',
+          placeholderEyebrow: 'CASE 01 · PERSONAL BRAND SITE',
+          placeholderHeadline: 'Design, Cuts & AI Motion.',
+          placeholderQuote: '多媒体视觉设计、商业短视频剪辑与 AI 动画作品精选。',
+        },
+        {
+          title: 'Sheldon · Photography Archive',
+          subtitle: '复古胶片美学个人摄影站，收录人像、街景、产品与夜色影像 · Portrait, Street, Product & Night Photography',
+          coverImage: './images/preview-photography.jpg',
+          // 已直连你的线上正式站；若后续部署在同一域名子目录，可改为 './photography/'
+          url: 'https://sheldon-photography.netlify.app/',
+          tag: 'PHOTOGRAPHY · 35MM FILM',
+          accentLight: 'rgba(196, 134, 98, 0.14)',
+          accentDark: 'rgba(196, 134, 98, 0.24)',
+          placeholderEyebrow: 'CASE 02 · 35MM ARCHIVE',
+          placeholderHeadline: 'SHELDON · Photography',
+          placeholderQuote: 'No matter how long the road ahead, let the frames carry the years.',
+        },
+        {
+          title: 'Marcus Tan · Property REN Sample',
+          subtitle: '马来西亚房产中介纯白极简名片样板站（含 NFC 名片、房贷计算与站内改价）· Minimalist Real Estate Negotiator Showcase',
+          coverImage: './images/preview-ren.jpg',
+          url: './ren-sample/',
+          tag: 'REAL ESTATE · NFC · SELF-MANAGED',
+          accentLight: 'rgba(17, 17, 17, 0.08)',
+          accentDark: 'rgba(229, 231, 235, 0.14)',
+          placeholderEyebrow: 'CASE 03 · REAL ESTATE REN SAMPLE',
+          placeholderHeadline: 'Marcus Tan · REN 54321',
+          placeholderQuote: '纯白建筑杂志极简房产中介样板站，支持手机站内直接改价与切换已租/已售状态。',
+        },
+
+        /* ── 新增案例示例（取消注释并填入内容即可自动生成 04）──────────────
+        {
+          title: 'Brand Studio · Editorial Commerce',
+          subtitle: '极简独立品牌官网与视觉体验 · Minimal Brand Flagship Website',
+          coverImage: './images/preview-brand.jpg',
+          url: './brand/',
+          tag: 'BRANDING · WEB EXPERIENCE',
+        },
+        ────────────────────────────────────────────────────────────────── */
+      ],
+    };
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // SHOWCASE HUB INTERACTION & THEME ENGINE (Pure Vanilla JS)
+    // ═══════════════════════════════════════════════════════════════════════
+    (function initShowcaseHub() {
+      const projects = Array.isArray(HUB_CONFIG.PROJECTS) ? HUB_CONFIG.PROJECTS : [];
+      if (!projects.length) return;
+
+      // DOM References
+      const els = {
+        themeColorMeta: document.getElementById('themeColorMeta'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeToggleText: document.getElementById('themeToggleText'),
+        iconMoon: document.getElementById('iconMoon'),
+        iconSun: document.getElementById('iconSun'),
+        ambientMirrorWrap: document.getElementById('ambientMirrorWrap'),
+        ambientWash: document.getElementById('ambientWash'),
+        backdropNumeral: document.getElementById('backdropNumeral'),
+        brandLink: document.getElementById('brandLink'),
+        brandName: document.getElementById('brandName'),
+        brandLabel: document.getElementById('brandLabel'),
+        navWhatsappBtn: document.getElementById('navWhatsappBtn'),
+        navWhatsappText: document.getElementById('navWhatsappText'),
+        heroTitle: document.getElementById('heroTitle'),
+        heroSubtitle: document.getElementById('heroSubtitle'),
+        carouselStage: document.getElementById('carouselStage'),
+        prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        mobilePrevBtn: document.getElementById('mobilePrevBtn'),
+        mobileNextBtn: document.getElementById('mobileNextBtn'),
+        metaSection: document.getElementById('metaSection'),
+        metaIndex: document.getElementById('metaIndex'),
+        metaTag: document.getElementById('metaTag'),
+        metaTitle: document.getElementById('metaTitle'),
+        metaSubtitle: document.getElementById('metaSubtitle'),
+        metaCta: document.getElementById('metaCta'),
+        metaCtaText: document.getElementById('metaCtaText'),
+        footerCounter: document.getElementById('footerCounter'),
+        footerHint: document.getElementById('footerHint'),
+        progressIndicators: document.getElementById('progressIndicators'),
+        footerCopyright: document.getElementById('footerCopyright'),
+        footerWhatsappBtn: document.getElementById('footerWhatsappBtn'),
+        footerWhatsappText: document.getElementById('footerWhatsappText'),
+      };
+
+      // Helpers
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchPrimary = window.matchMedia('(pointer: coarse)').matches;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDisplayUrl(url) {
+        try {
+          const parsed = new URL(url, window.location.href);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.host + (parsed.pathname === '/' ? '' : parsed.pathname);
+          }
+          return url;
+        } catch {
+          return url;
+        }
+      }
+
+      function buildWhatsAppUrl() {
+        const cleanPhone = String(HUB_CONFIG.whatsapp.phone || '').replace(/[^\d]/g, '');
+        const encodedText = encodeURIComponent(HUB_CONFIG.whatsapp.presetMessage || '');
+        return `https://wa.me/${cleanPhone}?text=${encodedText}`;
+      }
+
+      function navigateToProject(project) {
+        if (!project || !project.url) return;
+        if (HUB_CONFIG.openInNewTab) {
+          window.open(project.url, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = project.url;
+        }
+      }
+
+      function getInitialIndex() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlide = parseInt(params.get('slide') || '', 10);
+        if (!Number.isNaN(querySlide) && querySlide >= 1 && querySlide <= projects.length) {
+          return querySlide - 1;
+        }
+        const hashSlide = parseInt((window.location.hash || '').replace('#', ''), 10);
+        if (!Number.isNaN(hashSlide) && hashSlide >= 1 && hashSlide <= projects.length) {
+          return hashSlide - 1;
+        }
+        return 0;
+      }
+
+      function getInitialTheme() {
+        const params = new URLSearchParams(window.location.search);
+        const queryTheme = params.get('theme');
+        if (queryTheme === 'dark' || queryTheme === 'light') return queryTheme;
+        try {
+          const saved = localStorage.getItem('sheldon_hub_theme');
+          if (saved === 'dark' || saved === 'light') return saved;
+        } catch {}
+        return HUB_CONFIG.defaultTheme === 'dark' ? 'dark' : 'light';
+      }
+
+      // ── 0. Theme Management (Light Gallery <-> Darkroom Studio) ──────────
+      let currentTheme = getInitialTheme();
+
+      function updateAmbientWash(index) {
+        const project = projects[index] || {};
+        if (currentTheme === 'dark') {
+          const glow = project.accentDark || 'rgba(201, 164, 126, 0.2)';
+          els.ambientWash.style.background = `radial-gradient(circle at 50% 48%, ${glow} 0%, rgba(17, 16, 15, 0.32) 48%, rgba(12, 11, 10, 0.86) 100%)`;
+        } else {
+          const wash = project.accentLight || 'rgba(201, 164, 126, 0.12)';
+          els.ambientWash.style.background = `radial-gradient(circle at 50% 48%, ${wash} 0%, rgba(244, 239, 230, 0.56) 52%, rgba(235, 227, 214, 0.84) 100%)`;
+        }
+      }
+
+      function applyTheme(theme, persist = false) {
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        if (els.themeColorMeta) {
+          els.themeColorMeta.setAttribute('content', currentTheme === 'dark' ? '#11100F' : '#F4EFE6');
+        }
+
+        const isDark = currentTheme === 'dark';
+        els.iconSun.classList.toggle('hidden', !isDark);
+        els.iconMoon.classList.toggle('hidden', isDark);
+        els.themeToggleText.textContent = isDark
+          ? HUB_CONFIG.brand.themeLabelToLight
+          : HUB_CONFIG.brand.themeLabelToDark;
+        els.themeToggleBtn.setAttribute(
+          'aria-label',
+          isDark ? '切换到浅色画廊主题' : '切换到深色暗房主题'
+        );
+        els.themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+
+        if (persist) {
+          try {
+            localStorage.setItem('sheldon_hub_theme', currentTheme);
+          } catch {}
+        }
+
+        if (typeof state !== 'undefined') {
+          updateAmbientWash(state.activeIndex);
+          renderSlides();
+        }
+      }
+
+      // ── 1. Hydrate Brand & Static Chrome ─────────────────────────────────
+      function hydrateStaticChrome() {
+        const { brand, whatsapp } = HUB_CONFIG;
+        const waUrl = buildWhatsAppUrl();
+
+        document.title = `${brand.name} · ${brand.label}`;
+        els.brandName.textContent = brand.name;
+        els.brandLabel.textContent = brand.label;
+
+        els.heroTitle.innerHTML = `${escapeHtml(brand.heroTitlePrefix)}<span class="italic text-t-accent">${escapeHtml(brand.heroTitleAccent)}</span>`;
+        els.heroSubtitle.textContent = brand.heroSubtitle;
+        els.metaCtaText.textContent = brand.ctaLabel;
+        els.footerCopyright.textContent = brand.copyright;
+        els.footerHint.textContent = isTouchPrimary ? brand.hintTouch : brand.hintDesktop;
+
+        els.navWhatsappBtn.href = waUrl;
+        els.navWhatsappText.textContent = whatsapp.navLabel;
+        els.footerWhatsappBtn.href = waUrl;
+        els.footerWhatsappText.textContent = whatsapp.footerLabel;
+      }
+
+      // ── 2. Theme-Aware Fallback Artwork (when coverImage is not yet loaded)
+      function createPlaceholderMarkup(project, index) {
+        const num = pad2(index + 1);
+        const domain = escapeHtml(formatDisplayUrl(project.url));
+        const eyebrow = escapeHtml(project.placeholderEyebrow || `CASE ${num} · SELECTED WORK`);
+        const headline = escapeHtml(project.placeholderHeadline || project.title);
+        const quote = escapeHtml(project.placeholderQuote || project.subtitle || '');
+        const tag = escapeHtml(project.tag || 'WEB SHOWCASE');
+
+        return `
+          <div class="ph-surface relative flex h-full w-full flex-col justify-between overflow-hidden p-5 sm:p-8">
+            <div class="ph-grid absolute inset-0 opacity-75"></div>
+            <div class="ph-glow pointer-events-none absolute -top-24 right-[-10%] h-[78%] w-[62%] rounded-full blur-3xl"></div>
+            <div class="relative z-10 flex items-center justify-between gap-2 text-[9px] tracking-[0.14em] text-t-secondary sm:text-[10px]">
+              <span class="font-medium text-t-accent">${num}</span>
+              <span class="truncate font-mono text-[9px] opacity-55 sm:text-[10px]">${domain}</span>
+            </div>
+            <div class="relative z-10 py-1 sm:py-2">
+              <p class="text-[8.5px] font-medium uppercase tracking-[0.2em] text-t-accent sm:text-[10px] sm:tracking-[0.22em]">${eyebrow}</p>
+              <p class="mt-1.5 font-serif text-[21px] leading-[1.12] text-t-primary sm:mt-2 sm:text-[34px] md:text-[38px]">${headline}</p>
+              <p class="mt-1.5 line-clamp-2 max-w-md text-[10.5px] leading-relaxed text-t-secondary sm:mt-2.5 sm:text-[12.5px]">${quote}</p>
+            </div>
+            <div class="ph-border-top relative z-10 flex items-center justify-between pt-2.5 text-[8.5px] tracking-[0.16em] text-t-secondary sm:pt-3 sm:text-[10px]">
+              <span class="truncate">${tag}</span>
+              <span class="shrink-0 opacity-60">LIVE SITE · 16:10</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // ── 3. Render Ambient Mirrors, Slides & Progress Indicators ──────────
+      const slideEls = [];
+      const indicatorEls = [];
+      const mirrorEls = [];
+
+      function buildStage() {
+        els.carouselStage.innerHTML = '';
+        els.progressIndicators.innerHTML = '';
+        els.ambientMirrorWrap.innerHTML = '';
+        slideEls.length = 0;
+        indicatorEls.length = 0;
+        mirrorEls.length = 0;
+
+        projects.forEach((project, idx) => {
+          const mirror = document.createElement('div');
+          mirror.className = 'ambient-mirror';
+          els.ambientMirrorWrap.appendChild(mirror);
+          mirrorEls.push(mirror);
+
+          const card = document.createElement('article');
+          card.className = 'slide-card';
+          card.dataset.index = String(idx);
+          card.setAttribute('role', 'group');
+          card.setAttribute('aria-roledescription', 'slide');
+          card.setAttribute('aria-label', `${idx + 1} / ${projects.length}: ${project.title}`);
+
+          // Minimal Window Top Strip
+          const chromeBar = document.createElement('div');
+          chromeBar.className =
+            'mb-1.5 flex items-center justify-between gap-3 px-2 pt-0.5 text-[9.5px] tracking-[0.06em] sm:mb-2 sm:px-2.5 sm:text-[10.5px]';
+          chromeBar.innerHTML = `
+            <div class="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+              <span class="slide-chrome-dot-1 h-1.5 w-1.5 rounded-full"></span>
+              <span class="slide-chrome-dot-2 h-1.5 w-1.5 rounded-full"></span>
+              <span class="slide-chrome-dot-2 h-1.5 w-1.5 rounded-full"></span>
+            </div>
+            <div class="slide-chrome-url flex min-w-0 items-center gap-1.5 truncate font-mono text-[9.5px] sm:text-[10px]">
+              <span class="h-1 w-1 shrink-0 rounded-full" style="background-color: var(--accent);"></span>
+              <span class="truncate">${escapeHtml(formatDisplayUrl(project.url))}</span>
+            </div>
+            <span class="shrink-0 font-mono text-[9.5px] font-medium tabular-nums text-t-accent">${pad2(idx + 1)}</span>
+          `;
+          card.appendChild(chromeBar);
+
+          // Inner 16:10 Viewport Container
+          const viewport = document.createElement('div');
+          viewport.className = 'slide-viewport';
+
+          const placeholderWrap = document.createElement('div');
+          placeholderWrap.className = 'slide-media absolute inset-0 z-[1] h-full w-full transition-opacity duration-500';
+          placeholderWrap.innerHTML = createPlaceholderMarkup(project, idx);
+          viewport.appendChild(placeholderWrap);
+
+          if (project.coverImage) {
+            const img = document.createElement('img');
+            img.src = project.coverImage;
+            img.alt = `${project.title} 网站预览图`;
+            img.draggable = false;
+            img.decoding = 'async';
+            img.className =
+              'slide-photo pointer-events-none absolute inset-0 z-[5] h-full w-full object-cover opacity-0';
+            const revealImage = () => {
+              if (img.naturalWidth > 0) {
+                img.classList.remove('opacity-0');
+                img.classList.add('opacity-100');
+                placeholderWrap.classList.add('opacity-0');
+                mirror.style.backgroundImage = `url("${project.coverImage}")`;
+              }
+            };
+            img.addEventListener('load', revealImage);
+            img.addEventListener('error', () => {
+              img.remove();
+            });
+            viewport.appendChild(img);
+            if (img.complete && img.naturalWidth > 0) {
+              revealImage();
+            }
+          }
+
+          const softener = document.createElement('div');
+          softener.className = 'slide-edge-softener';
+          viewport.appendChild(softener);
+
+          const hoverScrim = document.createElement('div');
+          hoverScrim.className = 'slide-hover-scrim pointer-events-none absolute inset-0 z-[8]';
+          viewport.appendChild(hoverScrim);
+
+          const hoverCue = document.createElement('div');
+          hoverCue.className =
+            'slide-hover-cue pointer-events-none absolute right-4 bottom-4 z-[9] hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-[0.06em] backdrop-blur-md sm:inline-flex';
+          hoverCue.innerHTML = `<span>${escapeHtml(HUB_CONFIG.brand.ctaLabel)}</span><span style="color: var(--accent-soft);">↗</span>`;
+          viewport.appendChild(hoverCue);
+
+          card.appendChild(viewport);
+
+          const veil = document.createElement('div');
+          veil.className = 'slide-depth-veil';
+          card.appendChild(veil);
+
+          card.addEventListener('click', (e) => {
+            if (state.suppressNextClick) {
+              e.preventDefault();
+              return;
+            }
+            if (idx === state.activeIndex) {
+              navigateToProject(project);
+            } else {
+              goTo(idx);
+            }
+          });
+
+          els.carouselStage.appendChild(card);
+          slideEls.push({ card, veil });
+
+          // Bottom Progress Indicator Button
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = 'indicator-btn flex items-center justify-center px-1.5 py-3';
+          dotBtn.setAttribute('aria-label', `切换到第 ${idx + 1} 个案例：${project.title}`);
+          dotBtn.innerHTML = `<span class="indicator-dot block"></span>`;
+          dotBtn.addEventListener('click', () => goTo(idx));
+          els.progressIndicators.appendChild(dotBtn);
+          indicatorEls.push(dotBtn);
+        });
+      }
+
+      // ── 4. Carousel Physics State & Smooth Rendering ─────────────────────
+      const initialIdx = getInitialIndex();
+      const state = {
+        activeIndex: initialIdx,
+        renderedPos: initialIdx,
+        targetPos: initialIdx,
+        isDragging: false,
+        hasCaptured: false,
+        suppressNextClick: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        dragStartPos: initialIdx,
+        lastX: 0,
+        lastTime: 0,
+        velocity: 0,
+        movedDistance: 0,
+        gestureAxis: null,
+        rafId: null,
+        metaTimer: null,
+      };
+
+      function getCardMetrics() {
+        const firstCard = slideEls[0]?.card;
+        const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 640;
+        const isMobile = window.innerWidth < 640;
+        const neighborScale = isMobile ? 0.88 : 0.855;
+        const gap = isMobile ? 14 : 34;
+        const spacing = cardWidth * (0.5 + 0.5 * neighborScale) + gap;
+        return { cardWidth, spacing, isMobile, neighborScale };
+      }
+
+      function renderSlides() {
+        const { spacing, neighborScale } = getCardMetrics();
+        const scaleDrop = 1 - neighborScale;
+        const pos = state.renderedPos;
+        const isDark = currentTheme === 'dark';
+
+        const parallaxX = (state.activeIndex - pos) * 42;
+        els.backdropNumeral.style.transform = `translate3d(calc(-50% + ${parallaxX.toFixed(1)}px), -50%, 0)`;
+
+        slideEls.forEach(({ card, veil }, idx) => {
+          const offset = idx - pos;
+          const absOffset = Math.abs(offset);
+
+          const translateX = offset * spacing;
+          const scale = Math.max(0.76, 1 - Math.min(absOffset, 1.6) * scaleDrop);
+          const rotateY = clamp(offset * -5.2, -10, 10);
+          const opacity = isDark
+            ? clamp(1 - absOffset * 0.48, 0.14, 1)
+            : clamp(1 - absOffset * 0.36, 0.25, 1);
+          const veilOpacity = isDark
+            ? clamp(absOffset * 0.62, 0, 0.72)
+            : clamp(absOffset * 0.65, 0, 0.78);
+          const zIndex = Math.round(20 - absOffset * 10);
+
+          card.style.transform = `translate3d(calc(-50% + ${translateX.toFixed(2)}px), -50%, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(zIndex);
+          veil.style.opacity = veilOpacity.toFixed(3);
+
+          const isCentered = absOffset < 0.35 && idx === state.activeIndex;
+          card.classList.toggle('is-active', isCentered);
+          card.style.cursor = state.isDragging && state.movedDistance > 6 ? 'grabbing' : 'pointer';
+        });
+      }
+
+      function startAnimationLoop() {
+        if (state.rafId !== null) return;
+
+        const tick = () => {
+          if (!state.isDragging) {
+            const diff = state.targetPos - state.renderedPos;
+            if (prefersReducedMotion || Math.abs(diff) < 0.0008) {
+              state.renderedPos = state.targetPos;
+              renderSlides();
+              state.rafId = null;
+              return;
+            }
+            state.renderedPos += diff * 0.145;
+          }
+
+          renderSlides();
+          state.rafId = requestAnimationFrame(tick);
+        };
+
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      // ── 5. Synchronize Linked Metadata, Ambient Mirror, Numeral & Arrows ─
+      function syncMetadata(index, animate = true) {
+        const project = projects[index];
+        if (!project) return;
+
+        const counterLabel = `${pad2(index + 1)} / ${pad2(projects.length)}`;
+
+        mirrorEls.forEach((m, i) => {
+          m.classList.toggle('is-visible', i === index);
+        });
+
+        updateAmbientWash(index);
+        els.backdropNumeral.textContent = pad2(index + 1);
+
+        indicatorEls.forEach((btn, i) => {
+          btn.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+
+        const atStart = index <= 0;
+        const atEnd = index >= projects.length - 1;
+        els.prevBtn.disabled = atStart;
+        els.nextBtn.disabled = atEnd;
+        els.mobilePrevBtn.disabled = atStart;
+        els.mobileNextBtn.disabled = atEnd;
+
+        els.footerCounter.textContent = counterLabel;
+
+        const applyContent = () => {
+          els.metaIndex.textContent = counterLabel;
+          els.metaTag.textContent = project.tag || 'WEB SHOWCASE';
+          els.metaTitle.textContent = project.title;
+          els.metaSubtitle.textContent = project.subtitle;
+          els.metaCta.href = project.url;
+          if (HUB_CONFIG.openInNewTab) {
+            els.metaCta.target = '_blank';
+            els.metaCta.rel = 'noopener noreferrer';
+          } else {
+            els.metaCta.removeAttribute('target');
+            els.metaCta.removeAttribute('rel');
+          }
+        };
+
+        if (!animate || prefersReducedMotion) {
+          applyContent();
+          els.metaSection.classList.remove('is-switching');
+          return;
+        }
+
+        clearTimeout(state.metaTimer);
+        els.metaSection.classList.add('is-switching');
+        state.metaTimer = setTimeout(() => {
+          applyContent();
+          requestAnimationFrame(() => {
+            els.metaSection.classList.remove('is-switching');
+          });
+        }, 145);
+      }
+
+      function goTo(index, animateMeta = true) {
+        const nextIndex = clamp(index, 0, projects.length - 1);
+        const changed = nextIndex !== state.activeIndex;
+        state.activeIndex = nextIndex;
+        state.targetPos = nextIndex;
+        startAnimationLoop();
+        if (changed || !animateMeta) {
+          syncMetadata(nextIndex, animateMeta);
+        }
+      }
+
+      // ── 6. Interaction 1: Pointer Drag & Touch Swipe ─────────────────────
+      function onPointerDown(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button, a')) return;
+
+        state.isDragging = true;
+        state.hasCaptured = false;
+        state.suppressNextClick = false;
+        state.pointerId = e.pointerId;
+        state.startX = e.clientX;
+        state.startY = e.clientY;
+        state.lastX = e.clientX;
+        state.lastTime = performance.now();
+        state.velocity = 0;
+        state.movedDistance = 0;
+        state.gestureAxis = null;
+        state.dragStartPos = state.renderedPos;
+
+        startAnimationLoop();
+      }
+
+      function onPointerMove(e) {
+        if (!state.isDragging || e.pointerId !== state.pointerId) return;
+
+        const dx = e.clientX - state.startX;
+        const dy = e.clientY - state.startY;
+        state.movedDistance = Math.max(state.movedDistance, Math.hypot(dx, dy));
+
+        if (!state.gestureAxis && state.movedDistance > 6) {
+          state.gestureAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        }
+        if (state.gestureAxis !== 'x') return;
+
+        if (!state.hasCaptured) {
+          state.hasCaptured = true;
+          els.carouselStage.classList.add('is-dragging');
+          if (els.carouselStage.setPointerCapture) {
+            try {
+              els.carouselStage.setPointerCapture(e.pointerId);
+            } catch {}
+          }
+        }
+
+        const { spacing } = getCardMetrics();
+        const now = performance.now();
+        const dt = Math.max(8, now - state.lastTime);
+        state.velocity = (e.clientX - state.lastX) / dt;
+        state.lastX = e.clientX;
+        state.lastTime = now;
+
+        let nextPos = state.dragStartPos - dx / spacing;
+
+        const maxIdx = projects.length - 1;
+        if (nextPos < 0) {
+          nextPos = nextPos * 0.28;
+        } else if (nextPos > maxIdx) {
+          nextPos = maxIdx + (nextPos - maxIdx) * 0.28;
+        }
+
+        state.renderedPos = nextPos;
+        state.targetPos = nextPos;
+      }
+
+      function onPointerEnd(e) {
+        if (!state.isDragging || e.pointerId !== state.pointerId) return;
+
+        const wasDrag = state.movedDistance >= 8 && state.gestureAxis === 'x';
+        state.isDragging = false;
+        state.hasCaptured = false;
+        state.pointerId = null;
+        els.carouselStage.classList.remove('is-dragging');
+
+        if (!wasDrag) {
+          goTo(state.activeIndex, false);
+          return;
+        }
+
+        state.suppressNextClick = true;
+        setTimeout(() => {
+          state.suppressNextClick = false;
+        }, 80);
+
+        const maxIdx = projects.length - 1;
+        const deltaPos = state.renderedPos - state.dragStartPos;
+        const velocityThreshold = 0.3;
+        const distanceThreshold = 0.18;
+
+        let destination;
+        if (Math.abs(deltaPos) > 0.55) {
+          destination = clamp(Math.round(state.renderedPos - state.velocity * 0.25), 0, maxIdx);
+        } else if (state.velocity < -velocityThreshold || deltaPos > distanceThreshold) {
+          destination = clamp(Math.round(state.dragStartPos) + 1, 0, maxIdx);
+        } else if (state.velocity > velocityThreshold || deltaPos < -distanceThreshold) {
+          destination = clamp(Math.round(state.dragStartPos) - 1, 0, maxIdx);
+        } else {
+          destination = clamp(Math.round(state.dragStartPos), 0, maxIdx);
+        }
+
+        goTo(destination);
+      }
+
+      // ── 7. Interaction 2: Smooth Debounced Mouse Wheel / Trackpad ────────
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+      let wheelLockUntil = 0;
+
+      function onWheel(e) {
+        e.preventDefault();
+        const now = performance.now();
+
+        const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(rawDelta) < 2) return;
+
+        if (now < wheelLockUntil) return;
+
+        wheelAccum += rawDelta;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => {
+          wheelAccum = 0;
+        }, 160);
+
+        if (Math.abs(wheelAccum) >= 34) {
+          const direction = wheelAccum > 0 ? 1 : -1;
+          wheelAccum = 0;
+          wheelLockUntil = now + 420;
+
+          const next = clamp(state.activeIndex + direction, 0, projects.length - 1);
+          if (next !== state.activeIndex) {
+            goTo(next);
+          } else {
+            state.renderedPos = state.activeIndex + direction * 0.08;
+            state.targetPos = state.activeIndex;
+            startAnimationLoop();
+          }
+        }
+      }
+
+      // ── 8. Interaction 3: Arrow Buttons, Keyboard & Theme Toggle ─────────
+      function onKeyDown(e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goTo(state.activeIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(state.activeIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(projects.length - 1);
+        } else if (e.key === 'Enter' && document.activeElement === document.body) {
+          navigateToProject(projects[state.activeIndex]);
+        }
+      }
+
+      // Bind Events
+      els.carouselStage.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerup', onPointerEnd);
+      window.addEventListener('pointercancel', onPointerEnd);
+      window.addEventListener('wheel', onWheel, { passive: false });
+      window.addEventListener('keydown', onKeyDown);
+
+      els.themeToggleBtn.addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+      });
+
+      els.brandLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        goTo(0);
+      });
+      els.prevBtn.addEventListener('click', () => goTo(state.activeIndex - 1));
+      els.nextBtn.addEventListener('click', () => goTo(state.activeIndex + 1));
+      els.mobilePrevBtn.addEventListener('click', () => goTo(state.activeIndex - 1));
+      els.mobileNextBtn.addEventListener('click', () => goTo(state.activeIndex + 1));
+
+      window.addEventListener('resize', () => {
+        renderSlides();
+      });
+
+      // ── 9. Boot ──────────────────────────────────────────────────────────
+      hydrateStaticChrome();
+      buildStage();
+      applyTheme(currentTheme, false);
+      syncMetadata(initialIdx, false);
+      renderSlides();
+    })();
+  </script>
+</body>
+</html>
